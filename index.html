@@ -505,7 +505,7 @@
 
       const bioEl = document.getElementById("profile-bio");
       if (profile.bio) {
-        bioEl.textContent = profile.bio;
+        bioEl.innerHTML = profile.bio;
       } else {
         bioEl.style.display = "none";
       }

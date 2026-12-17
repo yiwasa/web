@@ -515,7 +515,7 @@
       if (updates.length > 0 || rmData.updated_at) {
         updatesBox.style.display = "block";
         if (rmData.updated_at) {
-          updatesMeta.textContent = `最終自動取得: ${rmData.updated_at}`;
+          updatesMeta.textContent = `最終取得: ${rmData.updated_at}`;
         }
         updatesList.innerHTML = "";
         for (const u of updates) {

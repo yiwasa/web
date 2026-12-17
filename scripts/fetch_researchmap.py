@@ -402,6 +402,10 @@ def main():
                 }
             )
 
+    if not sections and os.path.exists(DATA_PATH):
+        print("[WARN] No sections fetched. Keeping existing researchmap.json.")
+        return
+
     all_updates.sort(key=lambda x: x["date"], reverse=True)
     jst = timezone(timedelta(hours=9))
     updated_at = datetime.now(jst).strftime("%Y-%m-%d")

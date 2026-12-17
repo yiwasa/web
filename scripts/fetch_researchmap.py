@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import io
 import json
 import os
@@ -230,10 +231,17 @@ def try_fetch_thumbnail(urls, save_path):
 
 
 def fetch_profile():
+    default_profile = {
+        "name": PERMALINK,
+        "affiliation": "",
+        "avatar": "",
+        "bio": "",
+        "url": f"https://researchmap.jp/{PERMALINK}",
+    }
     try:
         resp = requests.get(API_BASE, headers=HEADERS, timeout=20)
         if resp.status_code != 200:
-            return {"name": PERMALINK, "affiliation": "", "url": f"https://researchmap.jp/{PERMALINK}"}
+            return default_profile
         data = resp.json()
         family = pick_lang(data.get("family_name", ""))
         given = pick_lang(data.get("given_name", ""))
@@ -246,13 +254,19 @@ def fetch_profile():
             job_obj = affs[0].get("job", {})
             parts = [pick_lang(aff_obj), pick_lang(section_obj), pick_lang(job_obj)]
             affiliation = " ".join([p for p in parts if p])
+        avatar = data.get("avatar", "")
+        if not isinstance(avatar, str):
+            avatar = ""
+        bio = pick_lang(data.get("profile", ""))
         return {
             "name": full_name,
             "affiliation": affiliation,
+            "avatar": avatar.strip(),
+            "bio": bio,
             "url": f"https://researchmap.jp/{PERMALINK}",
         }
     except Exception:
-        return {"name": PERMALINK, "affiliation": "", "url": f"https://researchmap.jp/{PERMALINK}"}
+        return default_profile
 
 
 def fetch_category_items(category_key):
@@ -285,11 +299,14 @@ def main():
 
     profile = fetch_profile()
     sections = []
+    all_updates = []
 
     for cat in CATEGORIES:
         raw_items = fetch_category_items(cat["key"])
         parsed_items = []
         for idx, raw in enumerate(raw_items):
+            if not raw.get("major_achievement"):
+                continue
             item_id = extract_id(raw, cat["key"], idx)
             urls = extract_urls(raw)
             thumb_rel = ""
@@ -297,15 +314,29 @@ def main():
                 thumb_path = os.path.join(AUTO_IMG_DIR, f"{item_id}.png")
                 if try_fetch_thumbnail(urls, thumb_path):
                     thumb_rel = f"{AUTO_IMG_DIR}/{item_id}.png"
+            title = extract_title(raw)
+            date_str = extract_date(raw)
+            modified_raw = str(raw.get("modified", "")).strip()
+            modified_date = modified_raw[:10] if len(modified_raw) >= 10 else date_str
             parsed_items.append(
                 {
                     "id": item_id,
-                    "title": extract_title(raw),
+                    "title": title,
                     "subtitle": extract_subtitle(raw),
-                    "date": extract_date(raw),
+                    "date": date_str,
+                    "modified": modified_date,
                     "authors": extract_authors(raw),
                     "url": urls[0] if urls else "",
                     "image": thumb_rel,
+                }
+            )
+            all_updates.append(
+                {
+                    "date": modified_date or date_str,
+                    "category_key": cat["key"],
+                    "category_label": cat["label"],
+                    "title": title,
+                    "url": urls[0] if urls else "",
                 }
             )
         parsed_items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
@@ -318,8 +349,14 @@ def main():
                 }
             )
 
+    all_updates.sort(key=lambda x: x["date"], reverse=True)
+    jst = timezone(timedelta(hours=9))
+    updated_at = datetime.now(jst).strftime("%Y-%m-%d")
+
     output = {
+        "updated_at": updated_at,
         "profile": profile,
+        "recent_updates": all_updates[:5],
         "sections": sections,
     }
 

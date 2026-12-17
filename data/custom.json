@@ -1,0 +1,21 @@
+{
+  "overrides": [
+    {
+      "title_match": "ここに既存業績のタイトルの一部を入れると画像やメモを上書きできます",
+      "image": "images/manual/sample.jpg",
+      "note": "補足コメント（不要なら空文字）"
+    }
+  ],
+  "custom_items": [
+    {
+      "category_key": "social_contribution",
+      "category_label": "社会貢献活動",
+      "title": "手動追加のサンプル項目（不要ならこのブロックを削除）",
+      "subtitle": "場所やイベント名",
+      "date": "2026-01",
+      "note": "researchmapには載せていない独自情報をここに追加できます。",
+      "url": "",
+      "image": ""
+    }
+  ]
+}

@@ -1,21 +1,24 @@
 {
-  "overrides": [
+  "_example_overrides": [
     {
-      "title_match": "ここに既存業績のタイトルの一部を入れると画像やメモを上書きできます",
+      "title_match": "既存業績のタイトルの一部（画像やメモを上書きしたい場合）",
       "image": "images/manual/sample.jpg",
-      "note": "補足コメント（不要なら空文字）"
+      "note": "補足コメント（不要なら空文字）",
+      "url": "上書きしたいURL（不要なら空文字）"
     }
   ],
-  "custom_items": [
+  "_example_custom_items": [
     {
       "category_key": "social_contribution",
       "category_label": "社会貢献活動",
-      "title": "手動追加のサンプル項目（不要ならこのブロックを削除）",
+      "title": "手動追加する項目のタイトル",
       "subtitle": "場所やイベント名",
       "date": "2026-01",
-      "note": "researchmapには載せていない独自情報をここに追加できます。",
-      "url": "",
-      "image": ""
+      "note": "補足コメント",
+      "url": "リンク先URL（不要なら空文字）",
+      "image": "images/manual/sample.jpg"
     }
-  ]
+  ],
+  "overrides": [],
+  "custom_items": []
 }

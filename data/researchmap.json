@@ -1,12 +1,1655 @@
 {
   "updated_at": "2026-12-17",
   "profile": {
-    "name": "yiwasa",
-    "affiliation": "",
+    "name": "岩佐 佳哉",
+    "affiliation": "福岡教育大学 教育学部 社会科教育研究ユニット 講師",
     "avatar": "",
-    "bio": "",
+    "bio": "<p><span style=\"font-size:12pt;\">2016年熊本地震を引き起こした布田川断層をはじめとする活断層、広島県における表層崩壊、2024年能登半島地震に伴う津波といったハザードの詳細な時空間分布を明らかにする研究を行っています。</span></p>\n<p><span style=\"font-size:12pt;\">また、ハザードの位置形状を詳細に把握するためのツールとして、低価格なモバイル3DスキャナーやCLAS-GNSS計測機器を適用することで、ハザードの可視化に取り組んでいます。</span></p>\n<p><span style=\"font-size:12pt;\">これらの自然地理学的手法やこれまでの災害を通して得られた知見を活かし、地域における災害の発生リスクを具体的に捉えることのできる防災・減災教育に取り組んでいます。</span></p>\n<p> </p>\n<p><span style=\"font-size:12pt;\"><img class=\"img-responsive nc3-img nc3-img-block center-block\" title=\"\" src=\"https://researchmap.jp/wysiwyg/image/download/396619/677751/big\" alt=\"\" /></span></p>",
     "url": "https://researchmap.jp/yiwasa"
   },
-  "recent_updates": [],
-  "sections": []
+  "recent_updates": [
+    {
+      "date": "2026-11-27",
+      "category_key": "presentations",
+      "category_label": "講演・口頭発表等",
+      "title": "地形データがもたらす活断層トレース認定の高度化",
+      "url": ""
+    },
+    {
+      "date": "2026-11-15",
+      "category_key": "presentations",
+      "category_label": "講演・口頭発表等",
+      "title": "令和8年熊本地震に伴う地表地震断層の変位量分布と平成 28 年熊本地震断層の再変位",
+      "url": "https://api.researchmap.jp/yiwasa/research_projects/55115741"
+    },
+    {
+      "date": "2026-11-14",
+      "category_key": "presentations",
+      "category_label": "講演・口頭発表等",
+      "title": "モンゴル・ウランバートル西方のSongino断層におけるトレンチ調査",
+      "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623"
+    },
+    {
+      "date": "2026-11",
+      "category_key": "awards",
+      "category_label": "受賞",
+      "title": "若手優秀講演賞",
+      "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623"
+    },
+    {
+      "date": "2026-11",
+      "category_key": "awards",
+      "category_label": "受賞",
+      "title": "論文賞",
+      "url": ""
+    }
+  ],
+  "sections": [
+    {
+      "key": "published_papers",
+      "label": "論文",
+      "items": [
+        {
+          "id": "published_papers_54948337",
+          "title": "Rapid fluvial response to meter-scale coseismic coastal uplift during the 2024 Noto Peninsula earthquake",
+          "subtitle": "Communications Earth &amp; Environment",
+          "date": "2026-09-14",
+          "modified": "2026-09-14",
+          "authors": "Takayuki Takahashi, Takuro Ogura, Kotaro Iizuka, Yoshiya Iwasa, Yuichi S. Hayakawa, Tatsuto Aoki, Nobuhisa Matta",
+          "url": "https://doi.org/10.1038/s43247-026-03919-9",
+          "image": "images/auto/published_papers_54948337.png"
+        },
+        {
+          "id": "published_papers_53247742",
+          "title": "Temporal changes in surface afterslip along the 2016 Kumamoto earthquake rupture revealed by repeated field surveys",
+          "subtitle": "Seismica",
+          "date": "2026-04-06",
+          "modified": "2026-04-06",
+          "authors": "Yoshiya Iwasa, Yasuhiro Kumahara, Yuya Sumitani, Yuichiro Tabuchi",
+          "url": "https://doi.org/10.26443/seismica.v5i1.2144",
+          "image": "images/auto/published_papers_53247742.png"
+        },
+        {
+          "id": "published_papers_51567950",
+          "title": "Coast uplifted by nearby shore-parallel active submarine faults during the 2024 Mw 7.5 Noto Peninsula earthquake",
+          "subtitle": "Geomorphology",
+          "date": "2026-01",
+          "modified": "2026-01",
+          "authors": "Hideaki Goto, Tomoru Yamanaka, Tomohiro Makita, Yoshiya Iwasa, Takuro Ogura, Kyoko Kagohara, Yasuhiro Kumahara, Yasuhiro Suzuki, Nobuhisa Matta, Tatsuto Aoki, Wataru Mori, Kenta Haranishi, Takashi Nakata",
+          "url": "https://doi.org/10.1016/j.geomorph.2025.110069",
+          "image": ""
+        },
+        {
+          "id": "published_papers_51907696",
+          "title": "Landscape Signature of Seismogenic Faults in the Off and Onshore Domains of the Noto Peninsula in Japan's Back‐Arc",
+          "subtitle": "Geophysical Research Letters",
+          "date": "2025-12-19",
+          "modified": "2025-12-19",
+          "authors": "Luca C. Malatesta, Shigeru Sueoka, Nina‐Marie Weiß, Boris Gailleton, Sumiko Tsukamoto, Daisuke Ishimura, Naoya Takahashi, Takuya Nishimura, Kyoko Kataoka, Tetsuya Komatsu, Yoshiya Iwasa",
+          "url": "https://doi.org/10.1029/2025gl116602",
+          "image": ""
+        },
+        {
+          "id": "published_papers_51821616",
+          "title": "地理空間情報を活用した災害対応支援―大分県における事例―",
+          "subtitle": "E-journal GEO",
+          "date": "2025-12-09",
+          "modified": "2025-12-09",
+          "authors": "岩佐 佳哉, 鶴成 悦久, 三﨑 貴弘, 山本 健太郎, 福田 昌代",
+          "url": "https://doi.org/10.4157/ejgeo.20.302",
+          "image": "images/auto/published_papers_51821616.png"
+        },
+        {
+          "id": "published_papers_51553776",
+          "title": "CLAS-GNSSおよびHand-held Laser Scaannerを用いた令和6年能登半島地震に伴う地形変化の調査とその有効性",
+          "subtitle": "地学雑誌",
+          "date": "2025-10-25",
+          "modified": "2025-10-25",
+          "authors": "岩佐佳哉, 濱 侃, 杉田 暁, Luca C. Malatesta, 石村大輔, 中田 高",
+          "url": "https://doi.org/10.5026/jgeography.134.527",
+          "image": "images/auto/published_papers_51553776.png"
+        },
+        {
+          "id": "published_papers_50778434",
+          "title": "High-Definition Topographic Archiving and Educational Applications in Regions Affected by the 2024 Noto Peninsula Earthquake",
+          "subtitle": "Journal of Disaster Research",
+          "date": "2025-08-01",
+          "modified": "2025-08-01",
+          "authors": "Takuro Ogura, Hiroyuki Yamauchi, Tatsuto Aoki, Nobuhisa Matta, Kotaro Iizuka, Yoshiya Iwasa, Takayuki Takahashi, Kiyomi Hayashi, Tsuyoshi Hattanji, Takashi Oguchi",
+          "url": "https://doi.org/10.20965/jdr.2025.p0401",
+          "image": ""
+        },
+        {
+          "id": "published_papers_50534802",
+          "title": "Distribution of tsunami inundation area and tsunami height associated with the 2024 Noto Peninsula earthquake, central Japan",
+          "subtitle": "Earth, Planets and Space",
+          "date": "2025-07-02",
+          "modified": "2025-07-02",
+          "authors": "Yoshiya Iwasa, Takashi Nakata, Yasuhiro Kumahara, Satoru Sugita, Akira Hama, Tatsuto Aoki",
+          "url": "https://doi.org/10.1186/s40623-025-02202-z",
+          "image": "images/auto/published_papers_50534802.png"
+        },
+        {
+          "id": "published_papers_48613269",
+          "title": "Landscape changes caused by the 2024 Noto Peninsula earthquake in Japan",
+          "subtitle": "Science Advances",
+          "date": "2024-12-06",
+          "modified": "2024-12-06",
+          "authors": "Yo Fukushima, Daisuke Ishimura, Naoya Takahashi, Yoshiya Iwasa, Luca C. Malatesta, Takayuki Takahashi, Chi-Hsien Tang, Keisuke Yoshida, Shinji Toda",
+          "url": "https://doi.org/10.1126/sciadv.adp9193",
+          "image": ""
+        },
+        {
+          "id": "published_papers_43523793",
+          "title": "法務省登記所備付地図データを活用した戦前期遺構のマッピング―広島県東広島市における旧呉市上水道の事例―",
+          "subtitle": "E-journal GEO",
+          "date": "2023-09-21",
+          "modified": "2023-09-21",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "https://doi.org/10.4157/ejgeo.18.367",
+          "image": "images/auto/published_papers_43523793.png"
+        },
+        {
+          "id": "published_papers_41012449",
+          "title": "SLAM技術を用いた低価格モバイル3Dスキャナーによる地表地震断層の数値表層モデルの作成とその有効性",
+          "subtitle": "活断層研究",
+          "date": "2022-12-26",
+          "modified": "2022-12-26",
+          "authors": "岩佐佳哉, 濱 侃, 中田 高, 熊原康博, 後藤秀昭, 山中 蛍",
+          "url": "https://doi.org/10.11462/afr.2022.57_1",
+          "image": "images/auto/published_papers_41012449.png"
+        },
+        {
+          "id": "published_papers_39636050",
+          "title": "Paleoseismic events and shallow subsurface structure of the central part of the Futagawa fault, which generated the 2016 Mw 7.0 Kumamoto earthquake",
+          "subtitle": "Geomorphology",
+          "date": "2022-10",
+          "modified": "2022-10",
+          "authors": "Daisuke Ishimura, Yoshiya Iwasa, Naoya Takahashi, Ryuji Tadokoro, Ryuhei Oda",
+          "url": "https://doi.org/10.1016/j.geomorph.2022.108387",
+          "image": ""
+        },
+        {
+          "id": "published_papers_37659402",
+          "title": "熊本県西原村小森におけるトレンチ掘削調査に基づく布田川断層帯の活動履歴",
+          "subtitle": "活断層研究",
+          "date": "2022-06",
+          "modified": "2022-06",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 石村大輔, 細矢卓志",
+          "url": "https://doi.org/10.11462/afr.2022.56_47",
+          "image": "images/auto/published_papers_37659402.png"
+        },
+        {
+          "id": "published_papers_36511914",
+          "title": "1945（昭和20）年枕崎台風と2018（平成30）年7月豪雨に伴う斜面崩壊の分布からみた斜面崩壊の免疫性",
+          "subtitle": "地理学評論",
+          "date": "2022-03",
+          "modified": "2022-03",
+          "authors": "岩佐佳哉",
+          "url": "https://www.jstage.jst.go.jp/article/grj/95/2/95_123/_article/-char/ja",
+          "image": "images/auto/published_papers_36511914.png"
+        },
+        {
+          "id": "published_papers_36413147",
+          "title": "郷土資料に基づく1945年枕崎台風による死者の再検討とその特徴",
+          "subtitle": "広島大学総合博物館研究報告",
+          "date": "2021-12",
+          "modified": "2021-12",
+          "authors": "岩佐佳哉, 杉山愛実, 村上正龍",
+          "url": "https://doi.org/10.15027/52008",
+          "image": ""
+        },
+        {
+          "id": "published_papers_31448498",
+          "title": "広島県東広島市における枕崎台風と平成30年7月豪雨災害に伴う土石流分布と被害",
+          "subtitle": "地理科学",
+          "date": "2020-12",
+          "modified": "2020-12",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "https://doi.org/10.20630/chirikagaku.75.3_109",
+          "image": "images/auto/published_papers_31448498.png"
+        },
+        {
+          "id": "published_papers_27900576",
+          "title": "熊本県益城町堂園地区における2016年熊本地震の地表地震断層の詳細な分布と共役断層の活動履歴",
+          "subtitle": "活断層研究",
+          "date": "2020-03",
+          "modified": "2020-03",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 中田 高",
+          "url": "https://doi.org/10.11462/afr.2020.52_1",
+          "image": "images/auto/published_papers_27900576.png"
+        },
+        {
+          "id": "published_papers_26122865",
+          "title": "Distribution and Characteristics of Slope Movements in the Southern Part of Hiroshima Prefecture Caused by the Heavy Rain in Western Japan in July 2018",
+          "subtitle": "Journal of Disaster Research",
+          "date": "2019-09-01",
+          "modified": "2019-09-01",
+          "authors": "Hideaki Goto, Yasuhiro Kumahara, Shoichiro Uchiyama, Yoshiya Iwasa, Tomoru Yamanaka, Rinako Motoyoshi, Shun Takeuchi, Sho Murata, Takashi Nakata",
+          "url": "https://doi.org/10.20965/jdr.2019.p0894",
+          "image": ""
+        },
+        {
+          "id": "published_papers_26121795",
+          "title": "広島県西条盆地南部，柏原・三升原地区の神社境内の石造物の同一性とその成立経緯",
+          "subtitle": "広島大学総合博物館研究報告",
+          "date": "2018-12",
+          "modified": "2018-12",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "https://doi.org/10.15027/47301",
+          "image": "images/auto/published_papers_26121795.png"
+        }
+      ]
+    },
+    {
+      "key": "books_etc",
+      "label": "書籍等出版物",
+      "items": [
+        {
+          "id": "books_etc_51925214",
+          "title": "1:25,000活断層図「桐生」",
+          "subtitle": "国土地理院",
+          "date": "2025-12-23",
+          "modified": "2025-12-23",
+          "authors": "熊原康博, 岩佐佳哉, 中埜貴元, 吉田一希",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_51925207",
+          "title": "1:25,000活断層図「穴水」",
+          "subtitle": "国土地理院",
+          "date": "2025-12-23",
+          "modified": "2025-12-23",
+          "authors": "渡辺満久, 岩佐佳哉, 中田 高, 山中 蛍",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_50332149",
+          "title": "地震の大事典",
+          "subtitle": "朝倉書店",
+          "date": "2025-06-01",
+          "modified": "2025-06-01",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_48307189",
+          "title": "1:25,000活断層図「陸中猿橋」",
+          "subtitle": "国土地理院",
+          "date": "2024-10-29",
+          "modified": "2024-10-29",
+          "authors": "岡田真介, 岩佐佳哉, 楮原京子, 立石 良",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_41901017",
+          "title": "東広島地歴ウォーク",
+          "subtitle": "レタープレス株式会社",
+          "date": "2023-03-27",
+          "modified": "2023-03-27",
+          "authors": "熊原康博, 岩佐佳哉",
+          "url": "https://www.amazon.co.jp/dp/4904090403?linkCode=osi&th=1&psc=1",
+          "image": ""
+        },
+        {
+          "id": "books_etc_40149862",
+          "title": "1:25,000活断層図「佐賀」",
+          "subtitle": "国土地理院",
+          "date": "2022-09",
+          "modified": "2022-09",
+          "authors": "楮原京子, 小山拓志, 千田 昇, 中田 高, 岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_39636060",
+          "title": "熊本地震の真実",
+          "subtitle": "明石書店",
+          "date": "2022-08-15",
+          "modified": "2022-08-15",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_39595943",
+          "title": "Surface Ruptures Associated with the 2016 Kumamoto Earthquake Sequence in Southwest Japan",
+          "subtitle": "Springer Singapore",
+          "date": "2022-08-07",
+          "modified": "2022-08-07",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_36634670",
+          "title": "熊本地震の痕跡からの学び",
+          "subtitle": "国立大学法人熊本大学",
+          "date": "2022-03",
+          "modified": "2022-03",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_33863634",
+          "title": "1:25,000活断層図「上野」",
+          "subtitle": "国土地理院",
+          "date": "2021-09",
+          "modified": "2021-09",
+          "authors": "堤 浩之, 熊原康博, 小山拓志, 杉戸信彦, 岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "books_etc_27027360",
+          "title": "西条地歴ウォーク",
+          "subtitle": "",
+          "date": "2020-03",
+          "modified": "2020-03",
+          "authors": "",
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "key": "presentations",
+      "label": "講演・口頭発表等",
+      "items": [
+        {
+          "id": "presentations_55558788",
+          "title": "地形データがもたらす活断層トレース認定の高度化",
+          "subtitle": "第17回日本地震工学シンポジウム",
+          "date": "2026-11-27",
+          "modified": "2026-11-27",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_55503224",
+          "title": "令和8年熊本地震に伴う地表地震断層の変位量分布と平成 28 年熊本地震断層の再変位",
+          "subtitle": "日本活断層学会2026年度秋季学術大会",
+          "date": "2026-11-15",
+          "modified": "2026-11-15",
+          "authors": "岩佐佳哉, 熊原康博, 坂本大樹, 坂本文隆, 後藤秀昭, 原西絢太, 牧田智大, 森 渉, 中川 聡, 鳥井真之, 中埜貴元",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/55115741",
+          "image": ""
+        },
+        {
+          "id": "presentations_55503191",
+          "title": "モンゴル・ウランバートル西方のSongino断層におけるトレンチ調査",
+          "subtitle": "日本活断層学会2026年度秋季学術大会",
+          "date": "2026-11-14",
+          "modified": "2026-11-14",
+          "authors": "岩佐佳哉, 中田 高, 後藤秀昭, 鈴木康弘, Bayasgalan Amgalan, Narangerel Serdyanjiv, Battogtokh Davaasambuu",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623",
+          "image": ""
+        },
+        {
+          "id": "presentations_54932588",
+          "title": "現地調査からみた令和8年熊本地震の地表地震断層の全体像と活断層防災への示唆",
+          "subtitle": "2026年日本地理学会秋季学術大会",
+          "date": "2026-09-11",
+          "modified": "2026-09-11",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_54932581",
+          "title": "汎⽤的な平和教育教材としての全国原爆碑マップの構築",
+          "subtitle": "2026年日本地理学会秋季学術大会",
+          "date": "2026-09-11",
+          "modified": "2026-09-11",
+          "authors": "岩佐佳哉, 熊原康博, 坂本大樹, 原田一学, 赤田拓哉, 西屋優人",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_51664829",
+          "title": "別府湾周辺から由布院盆地における断層変位地形の詳細な分布と特徴",
+          "subtitle": "日本活断層学会 2025 年度秋季学術大会",
+          "date": "2025-11-15",
+          "modified": "2025-11-15",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_51664825",
+          "title": "Ulaanbaatar 断層北西部およびその周辺の変動地形学的調査",
+          "subtitle": "日本活断層学会 2025 年度秋季学術大会",
+          "date": "2025-11-15",
+          "modified": "2025-11-15",
+          "authors": "岩佐佳哉, 中田 高, 鈴木康弘, 後藤秀昭, Bayasgalan Amgalan, Narangerel Serdyanjiv",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623",
+          "image": ""
+        },
+        {
+          "id": "presentations_51261704",
+          "title": "中山間地において発生した孤立集落および道路寸断箇所の特徴",
+          "subtitle": "2025年日本地理学会秋季学術大会",
+          "date": "2025-09-20",
+          "modified": "2025-09-20",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_49502351",
+          "title": "災害対応支援における浸水推定図の作成―令和6年台風第10号に伴う大分県由布市湯布院町における浸水被害の事例",
+          "subtitle": "2025年日本地理学会春季学術大会",
+          "date": "2025-03-19",
+          "modified": "2025-03-19",
+          "authors": "岩佐佳哉, 鶴成悦久, 福田昌代, 三﨑貴弘, 山本健太郎",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_48018634",
+          "title": "令和6年能登半島地震に伴う津波浸水と到達時間および痕跡高の分布",
+          "subtitle": "日本活断層学会2024年度秋季学術大会",
+          "date": "2024-11",
+          "modified": "2024-11",
+          "authors": "岩佐佳哉, 中田高, 熊原康博, 杉田暁, 濱 侃, 青木賢人",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/46831415",
+          "image": ""
+        },
+        {
+          "id": "presentations_46633398",
+          "title": "低価格モバイルLiDARとCLAS-GNSSを用いた令和6年能登半島地震に伴う地形変化の調査",
+          "subtitle": "日本地球惑星科学連合2024年大会",
+          "date": "2024-05-28",
+          "modified": "2024-05-28",
+          "authors": "岩佐佳哉, 濱 侃, 杉田 暁, Luca Malatesta, 石村大輔, 中田 高",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_46617885",
+          "title": "令和6年能登半島地震に伴う能登半島北部における津波浸水と遡上高の分布",
+          "subtitle": "日本地球惑星科学連合2024年大会",
+          "date": "2024-05-27",
+          "modified": "2024-05-27",
+          "authors": "岩佐佳哉, 中田 高, 熊原康博, 後藤秀昭, 山中 蛍, 鈴木康弘, 楮原京子",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/44063733",
+          "image": ""
+        },
+        {
+          "id": "presentations_45860612",
+          "title": "令和6年能登半島地震に伴う津波浸水分布図の作成とその地理的特徴",
+          "subtitle": "2024年日本地理学会春季学術大会",
+          "date": "2024-03-19",
+          "modified": "2024-03-19",
+          "authors": "岩佐佳哉, 後藤秀昭, 山中 蛍, 中田 高, 熊原康博, 鈴木康弘, 渡辺満久, 楮原京子",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_45860605",
+          "title": "高解像度地形データを活用した災害対応への貢献―2023年6月の大分県由布市湯布院町川西における土砂災害の事例",
+          "subtitle": "2024年日本地理学会春季学術大会",
+          "date": "2024-03-19",
+          "modified": "2024-03-19",
+          "authors": "岩佐佳哉, 鶴成悦久, 三﨑貴弘, 山本健太郎",
+          "url": "https://www.jstage.jst.go.jp/article/ajg/2024s/0/2024s_33/_article/-char/ja",
+          "image": ""
+        },
+        {
+          "id": "presentations_44024142",
+          "title": "熊本地震の地表地震断層上における余効すべりの7年5ヶ月間の経時変化とその特徴－日奈久断層高野－白旗区間を対象に－",
+          "subtitle": "日本活断層学会2023年度秋季学術大会",
+          "date": "2023-11-10",
+          "modified": "2023-11-10",
+          "authors": "岩佐佳哉, 熊原康博, 住谷侑也, 田渕雄一朗, 坂本文隆",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "presentations_43496629",
+          "title": "新潟県村上市小岩内周辺における1967年と2022年の豪雨に伴う崩壊の分布からみた斜面崩壊の免疫性",
+          "subtitle": "2023年日本地理学会秋季学術大会",
+          "date": "2023-09-17",
+          "modified": "2023-09-17",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_42452521",
+          "title": "過去の災害情報を活用した防災教育―枕崎台風と平成30年7月豪雨で被災した熊野町の中学校での実践―",
+          "subtitle": "2023年度地理科学学会春季学術大会",
+          "date": "2023-06-03",
+          "modified": "2023-06-03",
+          "authors": "岩佐佳哉, 猪股雅美, 横川知司",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "presentations_40082689",
+          "title": "斜面崩壊とハゲ山の関係―広島県における1945年9月枕崎台風を事例に―",
+          "subtitle": "日本地理学会2022年秋季学術大会",
+          "date": "2022-09-25",
+          "modified": "2022-09-25",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "https://doi.org/10.14866/ajg.2022a.0_36",
+          "image": ""
+        },
+        {
+          "id": "presentations_37057008",
+          "title": "過去の広域豪雨に伴う斜面崩壊の分布とその特徴―広島県における1945年9月枕崎台風を事例に―",
+          "subtitle": "日本地球惑星科学連合2022年大会",
+          "date": "2022-05-30",
+          "modified": "2022-05-30",
+          "authors": "岩佐佳哉",
+          "url": "https://confit.atlas.jp/guide/event/jpgu2022/subject/HGM03-P01/detail?lang=ja",
+          "image": ""
+        },
+        {
+          "id": "presentations_36998256",
+          "title": "低価格モバイルLiDARを用いた大学教育におけるフィールド実習–明治初期の城郭八条原城跡を事例に–",
+          "subtitle": "2022年度地理科学学会春季学術大会",
+          "date": "2022-05-21",
+          "modified": "2022-05-21",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_36537982",
+          "title": "SLAM技術を用いた低価格3Dスキャナーによる地表地震断層の数値標高モデルの作成",
+          "subtitle": "2022年日本地理学会春季学術大会",
+          "date": "2022-03-20",
+          "modified": "2022-03-20",
+          "authors": "岩佐佳哉, 濱 侃, 中田 高, 熊原康博, 後藤秀昭, 山中 蛍",
+          "url": "https://doi.org/10.14866/ajg.2022s.0_108",
+          "image": ""
+        },
+        {
+          "id": "presentations_36050285",
+          "title": "Immunity to slope failures from distribution of slope failures induced by the 1945 Makurazaki typhoon and the 2018 heavy rainfall occured in the southern part of Hiroshima Prefecture, southwestern Japan",
+          "subtitle": "American Geophysical Union Fall Meeting 2021",
+          "date": "2021-12-14",
+          "modified": "2021-12-14",
+          "authors": "Yoshiya Iwasa",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "presentations_34639509",
+          "title": "iPad Pro簡易LiDARを用いた効率的な活断層調査とその可能性",
+          "subtitle": "日本活断層学会2021年度秋季学術大会",
+          "date": "2021-10-22",
+          "modified": "2021-10-22",
+          "authors": "岩佐佳哉, 山中 蛍, 後藤秀昭, 熊原康博, 中田 高",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "presentations_33740494",
+          "title": "広島県東広島市における道しるべの分布とその特徴",
+          "subtitle": "日本地理学会2021年秋季学術大会",
+          "date": "2021-09-19",
+          "modified": "2021-09-19",
+          "authors": "岩佐佳哉",
+          "url": "https://doi.org/10.14866/ajg.2021a.0_41",
+          "image": ""
+        },
+        {
+          "id": "presentations_32840603",
+          "title": "郷土資料に基づく1945年枕崎台風による死者数の再検討と地図化",
+          "subtitle": "2021年度地理科学学会春季学術大会",
+          "date": "2021-06-19",
+          "modified": "2021-06-19",
+          "authors": "岩佐佳哉, 杉山愛実, 村上正龍",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "presentations_32010770",
+          "title": "広島県内の平成30年7月豪雨災害の水害碑の特徴と建立の経緯",
+          "subtitle": "2021年日本地理学会春季学術大会",
+          "date": "2021-03-27",
+          "modified": "2021-03-27",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "https://doi.org/10.14866/ajg.2021s.0_99",
+          "image": ""
+        },
+        {
+          "id": "presentations_30946612",
+          "title": "布田川断層帯と日奈久断層帯の境界部の活動履歴－熊本県御船町高木における2016年地震断層のトレンチ調査－",
+          "subtitle": "日本活断層学会2020年度秋季学術大会",
+          "date": "2020-11-23",
+          "modified": "2020-11-23",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 細矢卓志, 竹内 峻, 佐藤拓実, 住谷侑也, 西口颯真",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "presentations_30702423",
+          "title": "過去の広域豪雨に伴う土石流の分布とその特徴ー広島県南部における1945年9月枕崎台風を事例に",
+          "subtitle": "日本地理学会2020年秋季学術大会",
+          "date": "2020-11-01",
+          "modified": "2020-11-01",
+          "authors": "岩佐佳哉",
+          "url": "https://doi.org/10.14866/ajg.2020a.0_71",
+          "image": ""
+        },
+        {
+          "id": "presentations_29204661",
+          "title": "熊本県益城町平田における古地震学・変動地形学的調査に基づく布田川―日奈久断層帯の活動履歴と水平変位",
+          "subtitle": "日本地球惑星科学連合2020年大会",
+          "date": "2020-07",
+          "modified": "2020-07",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 鳥井真之",
+          "url": "https://confit.atlas.jp/guide/event/jpgu2020/subject/SSS16-P10/advanced",
+          "image": ""
+        },
+        {
+          "id": "presentations_26124361",
+          "title": "東広島市における平成30年7月豪雨災害と枕崎台風の比較",
+          "subtitle": "地理科学学会2019年度秋季学術大会（第36回シンポジウム）",
+          "date": "2019-11",
+          "modified": "2019-11",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_26124344",
+          "title": "熊本県西原村小森におけるトレンチ掘削調査に基づく布田川―日奈久断層帯北東部の活動履歴",
+          "subtitle": "日本活断層学会2018年度秋季学術大会",
+          "date": "2018-11",
+          "modified": "2018-11",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 鳥井真之, 石村大輔, 細矢卓志",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_26124331",
+          "title": "東広島市西条盆地南部における「双子」神社の発見とその成立過程―柏原・三升原地区の近世新田開発の痕跡―",
+          "subtitle": "2018年度地理科学学会春季学術大会",
+          "date": "2018-06",
+          "modified": "2018-06",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "presentations_26124367",
+          "title": "益城町堂園地区における熊本地震の地表地震断層の詳細な分布と共役断層の活動履歴",
+          "subtitle": "日本活断層学会2017年度秋季学術大会",
+          "date": "2017-11",
+          "modified": "2017-11",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 中田 高",
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "key": "social_contribution",
+      "label": "社会貢献活動",
+      "items": [
+        {
+          "id": "social_contribution_55534283",
+          "title": "第2回大島地区防災会議",
+          "subtitle": "宗像市",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_55449297",
+          "title": "総合的な探究の時間 第2学年進路学習「出前講座」",
+          "subtitle": "福岡県立朝倉高等学校",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_54932603",
+          "title": "高解像度地形データの取得・可視化手法とそれらを活用した大分・熊本をはじめとする災害対応・調査の事例",
+          "subtitle": "市民公開講演会「可視化で見える九州北部の新しい姿―地域を理解するための可視化技術―」",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_54778390",
+          "title": "令和8年熊本地震（Mj7.1）に関する報告会",
+          "subtitle": "日本活断層学会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_54774672",
+          "title": "宗像市赤間地区防災講演会",
+          "subtitle": "赤間地区コミュニティ協議会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_54481647",
+          "title": "笠松地区防災講演会",
+          "subtitle": "宮若市",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_54434384",
+          "title": "第1回大島地区防災会議",
+          "subtitle": "宗像市",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_54434373",
+          "title": "自然地理学における地理空間情報の活用ー防災から石造物可視化までー",
+          "subtitle": "GIS基礎技術研究会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_53881747",
+          "title": "総合的な学習の時間「探求の進め方」",
+          "subtitle": "福岡教育大学附属小倉中学校",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_53640110",
+          "title": "社会科地理的分野「自然災害と防災・減災」",
+          "subtitle": "福岡教育大学附属小倉中学校",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_53640103",
+          "title": "地理総合における防災教育",
+          "subtitle": "福岡県地理教育研究会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_52229639",
+          "title": "足元のリスクを知る～熊本・能登から考える大分の活断層～",
+          "subtitle": "第49回 まちづくり情報カフェ",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_51039418",
+          "title": "能登半島地震で何が起きたのか",
+          "subtitle": "能登半島地震を振り返る，奥能登からみた地震と被災者生活そして復興",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_50301020",
+          "title": "自然地理学と災害対応",
+          "subtitle": "通常総会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_49163714",
+          "title": "令和6年度別府湾水産振興会協議会防災研修会 別府地区",
+          "subtitle": "大分県",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_49008815",
+          "title": "ミラサポ防災学習会－直川の災害リスクについて－",
+          "subtitle": "直川地域コミュニティセンター",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_48545904",
+          "title": "防災・減災講座",
+          "subtitle": "稲葉学園高校",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_48447973",
+          "title": "自然地理学から学ぶ防災・減災",
+          "subtitle": "別府市北部地区公民館",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_48379761",
+          "title": "放課後児童支援員資格認定研修",
+          "subtitle": "大分県",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_47862021",
+          "title": "情報科学高校総合的な探求の時間「防災について考える」",
+          "subtitle": "情報科学高校",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_47856114",
+          "title": "日出支援学校防災研修会－防災教育の視点－",
+          "subtitle": "",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_47824037",
+          "title": "九重町防災講演会－九重町の活断層と防災・減災－",
+          "subtitle": "九重町",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_45517439",
+          "title": "津波浸水分布図の作成とその意義",
+          "subtitle": "令和６年能登半島地震・1ヶ月報告会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_44296758",
+          "title": "放課後児童支援員資格認定研修",
+          "subtitle": "大分県",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_44296701",
+          "title": "豊後大野市放課後児童クラブ資質向上研修会",
+          "subtitle": "豊後大野市放課後児童クラブ連絡協議会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_41461158",
+          "title": "東広島市防災士ネットワーク会議",
+          "subtitle": "東広島市防災士ネットワーク",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_39852297",
+          "title": "広島市江波山気象館防災講演会",
+          "subtitle": "広島市江波山気象館",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_35802360",
+          "title": "震災遺構保存活用記念イベント「地域が残した震災遺構シンポジウム 」",
+          "subtitle": "平田・柳水郷づくり協議会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_34095028",
+          "title": "熊本地震からの復興 平田・柳水郷づくり",
+          "subtitle": "平田・柳水郷づくり協議会",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_32882829",
+          "title": "弘仁地震1200周年記念防災パネル展示",
+          "subtitle": "群馬大学地盤工学研究室；広島大学大学院教育学研究科自然地理学研究室；株式会社火山灰考古学研究所",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "social_contribution_32882824",
+          "title": "熊本博物館企画展「震災をふりかえる－大地とモノが語る熊本地震－」",
+          "subtitle": "熊本博物館",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "key": "awards",
+      "label": "受賞",
+      "items": [
+        {
+          "id": "awards_55578791",
+          "title": "若手優秀講演賞",
+          "subtitle": "日本活断層学会",
+          "date": "2026-11",
+          "modified": "2026-11",
+          "authors": "岩佐佳哉, 中田 高, 後藤秀昭, 鈴木康弘, Bayasgalan Amgalan, Narangerel Serdyanjiv, Battogtokh Davaasambuu",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623",
+          "image": ""
+        },
+        {
+          "id": "awards_55578784",
+          "title": "論文賞",
+          "subtitle": "日本活断層学会",
+          "date": "2026-11",
+          "modified": "2026-11",
+          "authors": "室井翔太, 鈴木康弘, 向山 栄, 岩佐佳哉, 山下日和, 村木昌弘, 山下久美子, 福場俊和",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "awards_44062472",
+          "title": "若手優秀講演賞",
+          "subtitle": "日本活断層学会",
+          "date": "2023-11",
+          "modified": "2023-11",
+          "authors": "岩佐佳哉, 熊原康博, 住谷侑也, 田渕雄一朗, 坂本文隆",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "awards_41823488",
+          "title": "2022年度日本地理学会賞（若手奨励部門）",
+          "subtitle": "日本地理学会",
+          "date": "2023-03",
+          "modified": "2023-03",
+          "authors": "岩佐佳哉",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "awards_41224920",
+          "title": "「広島大学エクセレントスチューデントスカラシップ」成績優秀学生",
+          "subtitle": "広島大学",
+          "date": "2022-12",
+          "modified": "2022-12",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "awards_40029217",
+          "title": "学生表彰",
+          "subtitle": "広島大学大学院人間社会科学研究科",
+          "date": "2022-09",
+          "modified": "2022-09",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "awards_39596007",
+          "title": "日本地球惑星科学連合2022年大会地球人間圏科学セクション 学生優秀発表賞",
+          "subtitle": "日本地球惑星科学連合",
+          "date": "2022-06",
+          "modified": "2022-06",
+          "authors": "岩佐佳哉",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "awards_36053071",
+          "title": "「広島大学エクセレントスチューデントスカラシップ」成績優秀学生",
+          "subtitle": "広島大学",
+          "date": "2021-12",
+          "modified": "2021-12",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "awards_32841876",
+          "title": "優秀発表賞",
+          "subtitle": "地理科学学会",
+          "date": "2021-06",
+          "modified": "2021-06",
+          "authors": "岩佐佳哉, 杉山愛実, 村上正龍",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "awards_31274656",
+          "title": "若手優秀講演賞",
+          "subtitle": "日本活断層学会",
+          "date": "2020-11",
+          "modified": "2020-11",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 細矢卓志, 竹内 峻, 佐藤拓実, 住谷侑也, 西口颯真",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "awards_26121638",
+          "title": "地域課題研究懸賞論文優秀賞",
+          "subtitle": "東広島市",
+          "date": "2019-03",
+          "modified": "2019-03",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "awards_26121627",
+          "title": "優秀発表賞",
+          "subtitle": "地理科学学会",
+          "date": "2018-06",
+          "modified": "2018-06",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "awards_26121508",
+          "title": "地域課題研究懸賞論文佳作",
+          "subtitle": "東広島市",
+          "date": "2018-03",
+          "modified": "2018-03",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "awards_26121407",
+          "title": "若手優秀講演賞",
+          "subtitle": "日本活断層学会",
+          "date": "2017-11",
+          "modified": "2017-11",
+          "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 中田 高",
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "key": "media_coverage",
+      "label": "メディア報道",
+      "items": [
+        {
+          "id": "media_coverage_54902486",
+          "title": "特集・活断層とどう向き合うか",
+          "subtitle": "ぶんドキ",
+          "date": "2026-09-10",
+          "modified": "2026-09-10",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54774644",
+          "title": "日奈久断層帯、活動性にばらつき＝八代市以南など注意必要―地表のずれから専門家指摘・熊本地震",
+          "subtitle": "時事通信",
+          "date": "2026-08-27",
+          "modified": "2026-08-27",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54883214",
+          "title": "（２０２６年熊本地震）活断層の脅威：上 南北３８キロの亀裂、地表に出現",
+          "subtitle": "朝日新聞",
+          "date": "2026-08-21",
+          "modified": "2026-08-21",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54636965",
+          "title": "［サイエンス Ｒｅｐｏｒｔ］断層露出 断続的に３８キロ…熊本地震 専門家が現地調査",
+          "subtitle": "読売新聞",
+          "date": "2026-08-10",
+          "modified": "2026-08-10",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54778275",
+          "title": "現れた断層は38キロ 「常識と違う」活動に割れ残りも 熊本地震",
+          "subtitle": "朝日新聞",
+          "date": "2026-08-08",
+          "modified": "2026-08-08",
+          "authors": "",
+          "url": "https://www.asahi.com/sp/articles/ASV852QXYV85UTFL01FM.html?ref=tw_asahicom",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54541569",
+          "title": "復旧阻む 道路に残る爪痕",
+          "subtitle": "サタデーステーション",
+          "date": "2026-08-01",
+          "modified": "2026-08-01",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54541553",
+          "title": "日奈久断層 危険性あらわ",
+          "subtitle": "西日本新聞",
+          "date": "2026-07-30",
+          "modified": "2026-07-30",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54541556",
+          "title": "最新報告 熊本地震 〜猛暑の被災地で何が〜",
+          "subtitle": "クローズアップ現代",
+          "date": "2026-07-29",
+          "modified": "2026-07-29",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_54006443",
+          "title": "熊本地震を引き起こした活断層帯沿いの断層、７年後まで動き地表にずれ最大４０ｃｍ…「地表余効すべり」国内で初確認",
+          "subtitle": "読売新聞",
+          "date": "2026-06-15",
+          "modified": "2026-06-15",
+          "authors": "",
+          "url": "https://www.yomiuri.co.jp/local/kyushu/news/20260615-GYS1T00043/",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_53918530",
+          "title": "熊本地震 地表ずれ7年継続 福教大など調査 最大40センチ ゆっくりと",
+          "subtitle": "西日本新聞",
+          "date": "2026-06-11",
+          "modified": "2026-06-11",
+          "authors": "",
+          "url": "https://www.nishinippon.co.jp/item/1502569/",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_51492362",
+          "title": "津波高さと被害一致せず 防潮堤、隆起影響か 西岸最大１１メートル■家屋流失多い東岸５メートル",
+          "subtitle": "読売新聞",
+          "date": "2025-10-18",
+          "modified": "2025-10-18",
+          "authors": "",
+          "url": "https://www.yomiuri.co.jp/local/ishikawa/news/20251017-OYTNT50259/",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_51261784",
+          "title": "能登半島地震 津波の高さと被害は比例せず",
+          "subtitle": "科学新聞",
+          "date": "2025-09-12",
+          "modified": "2025-09-12",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/44063733",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_50807652",
+          "title": "能登半島地震で津波11m超遡上 石川・輪島、局所的に集まったか",
+          "subtitle": "共同通信社",
+          "date": "2025-07-27",
+          "modified": "2025-07-27",
+          "authors": "",
+          "url": "https://www.47news.jp/12925013.html",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_50581560",
+          "title": "【独自】能登半島地震の津波 輪島市で最大「11.3メートル」遡上 新潟・上越市の2倍",
+          "subtitle": "北陸放送",
+          "date": "2025-07-08",
+          "modified": "2025-07-08",
+          "authors": "",
+          "url": "https://newsdig.tbs.co.jp/articles/mro/2032842",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_49028651",
+          "title": "直川ミラサポ 防災学習会",
+          "subtitle": "さいきっち NEWS",
+          "date": "2025-01-28",
+          "modified": "2025-01-28",
+          "authors": "",
+          "url": "https://youtu.be/XCC1_y7Pw98?si=ZPUlxLY7em8CSEwq&t=350",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_49008795",
+          "title": "能登半島の地形、地震による隆起と地滑りの繰り返しで形成 大分大などの研究チームが調査・分析",
+          "subtitle": "大分合同新聞",
+          "date": "2025-01-27",
+          "modified": "2025-01-27",
+          "authors": "",
+          "url": "https://www.oita-press.co.jp/1010000000/2025/01/27/JDC2024121601119",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_46769686",
+          "title": "災害の備えや心得 日出総合高生学ぶ 防災講演会",
+          "subtitle": "大分合同新聞",
+          "date": "2024-06-12",
+          "modified": "2024-06-12",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_46642464",
+          "title": "能登半島地震の津波浸水、当初調べから倍増３７０ヘクタールか…輪島市北岸などで広範囲に痕跡",
+          "subtitle": "読売新聞",
+          "date": "2024-05-27",
+          "modified": "2024-05-27",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/44063733",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_46354467",
+          "title": "能登半島地震の津波被害の調査を進める",
+          "subtitle": "大分合同新聞",
+          "date": "2024-05-01",
+          "modified": "2024-05-01",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_46078198",
+          "title": "能登半島地震から見える南海トラフ巨大地震",
+          "subtitle": "備える！生きのこる！防災",
+          "date": "2024-04-01",
+          "modified": "2024-04-01",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_45794530",
+          "title": "能登半島地震の揺れを再現 大分大学の地震動シミュレーター「自分事として対策にいかして」",
+          "subtitle": "OBS大分放送",
+          "date": "2024-03-12",
+          "modified": "2024-03-12",
+          "authors": "",
+          "url": "https://newsdig.tbs.co.jp/articles/obs/1049934?display=1",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_45592981",
+          "title": "能登地震 珠洲市の漁港で津波3メートル以上の高さまで到達 研究者らが調査",
+          "subtitle": "ANNnewsCH",
+          "date": "2024-02-14",
+          "modified": "2024-02-14",
+          "authors": "",
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/000336959.html",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_45569283",
+          "title": "大分でも懸念 道路寸断で\"孤立\" 生き残る術は？",
+          "subtitle": "もっと！",
+          "date": "2024-02-09",
+          "modified": "2024-02-09",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_45534847",
+          "title": "大分大の岩佐助教「ハザードマップ有効」 能登半島地震の津波浸水域「ほぼ想定内」",
+          "subtitle": "大分合同新聞",
+          "date": "2024-02-05",
+          "modified": "2024-02-05",
+          "authors": "",
+          "url": "https://www.oita-press.co.jp/1010000000/2024/02/05/JDC2024013000940",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44526791",
+          "title": "能登半島地震から学ぶ地震への備え",
+          "subtitle": "備える！生きのこる！防災",
+          "date": "2024-01-26",
+          "modified": "2024-01-26",
+          "authors": "",
+          "url": "https://youtu.be/Ss4QQGNXlbU?si=pyUHcI-g27mQ-jBz",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44468244",
+          "title": "能登半島地震の津波、浸水深4mに達する 面積は3市町で190ha",
+          "subtitle": "毎日新聞",
+          "date": "2024-01-17",
+          "modified": "2024-01-17",
+          "authors": "",
+          "url": "https://mainichi.jp/articles/20240117/k00/00m/040/108000c",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44446098",
+          "title": "甚大な被害もたらす恐れのある活断層、大分県内にも多数 専門家「備えを見直して」",
+          "subtitle": "大分合同新聞",
+          "date": "2024-01-13",
+          "modified": "2024-01-13",
+          "authors": "",
+          "url": "https://www.oita-press.co.jp/1010000000/2024/01/13/JDC2024011102611",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44438325",
+          "title": "ぶんドキ",
+          "subtitle": "ぶんドキ",
+          "date": "2024-01-11",
+          "modified": "2024-01-11",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44422343",
+          "title": "能登半島地震、津波被害に差が出た理由は？ 400メートル内陸に到達した場所も、ほぼ浸水ない沿岸部も",
+          "subtitle": "東京新聞 TOKYO Web",
+          "date": "2024-01-10",
+          "modified": "2024-01-10",
+          "authors": "",
+          "url": "https://www.tokyo-np.co.jp/article/301614?rct=national",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44422334",
+          "title": "津波被害 地域で差",
+          "subtitle": "中日新聞",
+          "date": "2024-01-08",
+          "modified": "2024-01-08",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44422324",
+          "title": "【能登半島地震】珠洲は津波で浸水、隣の輪島では…地域差が生じたメカニズム",
+          "subtitle": "北陸中日新聞web",
+          "date": "2024-01-08",
+          "modified": "2024-01-08",
+          "authors": "",
+          "url": "https://www.chunichi.co.jp/article/834017",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_44422302",
+          "title": "珠洲市の津波、標高3メートルに到達か 航空写真を分析",
+          "subtitle": "朝日新聞デジタル",
+          "date": "2024-01-05",
+          "modified": "2024-01-05",
+          "authors": "",
+          "url": "https://www.asahi.com/articles/ASS146QKCS14ULLI00J.html",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_43464234",
+          "title": "枕崎台風の教訓 土石流は繰り返し襲う",
+          "subtitle": "中国新聞",
+          "date": "2023-09-09",
+          "modified": "2023-09-09",
+          "authors": "",
+          "url": "https://www.hiroshimapeacemedia.jp/?p=136326",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_42771969",
+          "title": "枕崎台風と被害似る 「78年前の教訓生かされれば」 元広大院生、防災の研究",
+          "subtitle": "朝日新聞",
+          "date": "2023-07-07",
+          "modified": "2023-07-07",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_42674602",
+          "title": "生かされなかった教訓 被爆直後の枕崎台風、西日本豪雨と似た土石流",
+          "subtitle": "朝日新聞デジタル",
+          "date": "2023-07-02",
+          "modified": "2023-07-02",
+          "authors": "",
+          "url": "https://www.asahi.com/articles/ASR6Y52RWR66OXIE065.html",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_42123440",
+          "title": "東広島地歴ウォーク～石碑を通して自然災害を知る～",
+          "subtitle": "DOGENSURU NIGHIT「あんぜん広場」",
+          "date": "2023-04-24",
+          "modified": "2023-04-24",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_40663577",
+          "title": "枕崎台風による土石流の研究",
+          "subtitle": "DOGENSURU NIGHIT「あんぜん広場」",
+          "date": "2022-12-12",
+          "modified": "2022-12-12",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_39995003",
+          "title": "被爆直後の広島を直撃 枕崎台風 犠牲者2000人超 知られざる被害の教訓",
+          "subtitle": "イマナマ！",
+          "date": "2022-09-16",
+          "modified": "2022-09-16",
+          "authors": "",
+          "url": "https://newsdig.tbs.co.jp/articles/rcc/154052?display=1",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_39852231",
+          "title": "最新の話題を紹介 台風について学ぶ防災講演会 広島市",
+          "subtitle": "ニュース",
+          "date": "2022-09-04",
+          "modified": "2022-09-04",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_39838085",
+          "title": "広島大生ら防災を解説",
+          "subtitle": "中国新聞",
+          "date": "2022-09-03",
+          "modified": "2022-09-03",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_37100080",
+          "title": "枕崎台風の広島県内死者数、2169人の可能性 従来集計より157人増 広島大大学院生ら調査",
+          "subtitle": "中国新聞",
+          "date": "2022-06-04",
+          "modified": "2022-06-04",
+          "authors": "",
+          "url": "https://www.chugoku-np.co.jp/articles/-/172487",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_55233850",
+          "title": "くまもとこの1年 熊本地震から5年8カ月 震災遺構の活用",
+          "subtitle": "TKUテレビ熊本",
+          "date": "2021-12-23",
+          "modified": "2021-12-23",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_45519932",
+          "title": "地域が残した震災遺構シンポジウム",
+          "subtitle": "熊本日日新聞",
+          "date": "2021-11-19",
+          "modified": "2021-11-19",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_26124922",
+          "title": "枕崎台風 東広島で犠牲者",
+          "subtitle": "中国新聞",
+          "date": "2019-09-14",
+          "modified": "2019-09-14",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_26124919",
+          "title": "双子の神社㊦ 奉納の石造物 文言一致に驚き",
+          "subtitle": "中国新聞",
+          "date": "2019-07-31",
+          "modified": "2019-07-31",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_26124882",
+          "title": "双子の神社㊤ 江戸期の新田開発 痕跡今に",
+          "subtitle": "中国新聞",
+          "date": "2019-07-24",
+          "modified": "2019-07-24",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_26124739",
+          "title": "土石流比較し危険マップ",
+          "subtitle": "中国新聞",
+          "date": "2019-06-07",
+          "modified": "2019-06-07",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_26124835",
+          "title": "特集西日本豪雨 過去の災害を「教訓」に・・・",
+          "subtitle": "テレビ派",
+          "date": "2019-01",
+          "modified": "2019-01",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "media_coverage_26124676",
+          "title": "水害碑の教訓生かせ",
+          "subtitle": "読売新聞",
+          "date": "2018-10-05",
+          "modified": "2018-10-05",
+          "authors": "",
+          "url": "",
+          "image": ""
+        }
+      ]
+    }
+  ]
 }

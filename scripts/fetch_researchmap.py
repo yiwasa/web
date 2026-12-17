@@ -230,13 +230,52 @@ def try_fetch_thumbnail(urls, save_path):
     return False
 
 
+def download_raw_image(url, save_path):
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
+        if resp.status_code != 200:
+            return False
+        img = Image.open(io.BytesIO(resp.content))
+        img = img.convert("RGB")
+        img.thumbnail((800, 800))
+        img.save(save_path, format="PNG", optimize=True)
+        return True
+    except Exception:
+        return False
+
+
+def process_bio_html(bio_html):
+    if not bio_html:
+        return ""
+    soup = BeautifulSoup(bio_html, "html.parser")
+    for idx, img in enumerate(soup.find_all("img")):
+        src = img.get("src", "").strip()
+        if not src:
+            continue
+        abs_url = urljoin("https://researchmap.jp/", src)
+        save_path = os.path.join(AUTO_IMG_DIR, f"bio_{idx}.png")
+        if download_raw_image(abs_url, save_path):
+            img["src"] = f"{AUTO_IMG_DIR}/bio_{idx}.png"
+        else:
+            img["src"] = abs_url
+    for a_tag in soup.find_all("a", href=True):
+        href = a_tag["href"].strip()
+        if href.startswith("/"):
+            a_tag["href"] = urljoin("https://researchmap.jp/", href)
+        a_tag["target"] = "_blank"
+        a_tag["rel"] = "noopener noreferrer"
+    return str(soup)
+
+
 def fetch_profile():
+    os.makedirs(AUTO_IMG_DIR, exist_ok=True)
+    page_url = f"https://researchmap.jp/{PERMALINK}"
     default_profile = {
         "name": PERMALINK,
         "affiliation": "",
         "avatar": "",
         "bio": "",
-        "url": f"https://researchmap.jp/{PERMALINK}",
+        "url": page_url,
     }
     try:
         resp = requests.get(API_BASE, headers=HEADERS, timeout=20)
@@ -254,16 +293,30 @@ def fetch_profile():
             job_obj = affs[0].get("job", {})
             parts = [pick_lang(aff_obj), pick_lang(section_obj), pick_lang(job_obj)]
             affiliation = " ".join([p for p in parts if p])
-        avatar = data.get("avatar", "")
-        if not isinstance(avatar, str):
-            avatar = ""
-        bio = pick_lang(data.get("profile", ""))
+
+        avatar_raw = data.get("avatar", "")
+        if isinstance(avatar_raw, dict):
+            avatar_raw = avatar_raw.get("@id", "") or avatar_raw.get("url", "")
+        avatar_url = ""
+        if isinstance(avatar_raw, str) and avatar_raw.strip():
+            avatar_url = urljoin("https://researchmap.jp/", avatar_raw.strip())
+        else:
+            avatar_url = f"https://researchmap.jp/{PERMALINK}/avatar.jpg"
+
+        avatar_rel = ""
+        avatar_path = os.path.join(AUTO_IMG_DIR, "avatar.png")
+        if download_raw_image(avatar_url, avatar_path):
+            avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
+
+        bio_raw = pick_lang(data.get("profile", ""))
+        bio_html = process_bio_html(bio_raw)
+
         return {
             "name": full_name,
             "affiliation": affiliation,
-            "avatar": avatar.strip(),
-            "bio": bio,
-            "url": f"https://researchmap.jp/{PERMALINK}",
+            "avatar": avatar_rel,
+            "bio": bio_html,
+            "url": page_url,
         }
     except Exception:
         return default_profile

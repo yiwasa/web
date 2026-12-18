@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 0 * * 1'
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "キャッシュを無視してサムネイルを一括再取得する"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -24,9 +30,10 @@ jobs:
         run: |
           pip install requests beautifulsoup4 pymupdf pillow
 
-      - name: Fetch researchmap data and thumbnails
-        run: |
-          python scripts/fetch_researchmap.py
+      - name: Fetch researchmap data
+        env:
+          FORCE_REFRESH: ${{ inputs.force_refresh || false }}
+        run: python scripts/fetch_researchmap.py
 
       - name: Commit and push if changed
         run: |
@@ -35,5 +42,6 @@ jobs:
           git add data/researchmap.json images/auto/
           if ! git diff --staged --quiet; then
             git commit -m "Auto update researchmap data"
+          git pull --rebase origin main
             git push
           fi

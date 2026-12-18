@@ -21,9 +21,9 @@ CATEGORIES = [
     {"key": "misc", "label": "MISC", "fetch_thumb": True},
     {"key": "works", "label": "Works(作品等)", "fetch_thumb": True},
     {"key": "presentations", "label": "講演・口頭発表等", "fetch_thumb": False},
-    {"key": "social_contribution", "label": "社会貢献活動", "fetch_thumb": False},
+    {"key": "social_contribution", "label": "社会貢献活動", "fetch_thumb": True},
     {"key": "awards", "label": "受賞", "fetch_thumb": False},
-    {"key": "media_coverage", "label": "メディア報道", "fetch_thumb": False},
+    {"key": "media_coverage", "label": "メディア報道", "fetch_thumb": True},
 ]
 
 HEADERS = {

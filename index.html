@@ -618,7 +618,7 @@
         const tabLink = document.createElement("a");
         tabLink.className = "tab-link";
         tabLink.href = `#sec-${sec.key}`;
-        tabLink.textContent = `${sec.label} (${sec.items.length})`;
+        tabLink.textContent = sec.label;
         tabsNav.appendChild(tabLink);
 
         const sectionEl = document.createElement("section");
@@ -630,7 +630,7 @@
 
         const titleEl = document.createElement("h2");
         titleEl.className = "section-title";
-        titleEl.innerHTML = `${sec.label} <span class="section-count">${sec.items.length}</span>`;
+        titleEl.textContent = sec.label;
         headerEl.appendChild(titleEl);
 
         const controls = document.createElement("div");

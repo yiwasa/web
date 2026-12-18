@@ -16,6 +16,13 @@
       "url": ""
     },
     {
+      "date": "2026-11-20",
+      "category_key": "misc",
+      "category_label": "MISC",
+      "title": "やさしい知識 全国整備が進む高解像度地形データとその利活用",
+      "url": ""
+    },
+    {
       "date": "2026-11-15",
       "category_key": "presentations",
       "category_label": "講演・口頭発表等",
@@ -35,13 +42,6 @@
       "category_label": "受賞",
       "title": "若手優秀講演賞",
       "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623"
-    },
-    {
-      "date": "2026-11",
-      "category_key": "awards",
-      "category_label": "受賞",
-      "title": "論文賞",
-      "url": ""
     }
   ],
   "sections": [
@@ -353,6 +353,198 @@
           "modified": "2020-03",
           "authors": "",
           "url": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "key": "misc",
+      "label": "MISC",
+      "items": [
+        {
+          "id": "misc_55538643",
+          "title": "やさしい知識 全国整備が進む高解像度地形データとその利活用",
+          "subtitle": "地質と調査",
+          "date": "2026-11-20",
+          "modified": "2026-11-20",
+          "authors": "岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "misc_43616672",
+          "title": "広島県の土砂災害と人の暮らしの関係を”地理的”に読む",
+          "subtitle": "地理",
+          "date": "2023-10-01",
+          "modified": "2023-10-01",
+          "authors": "熊原康博, 岩佐佳哉",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "misc_43308789",
+          "title": "テクニカルレポート 1945年枕崎台風と2018年西日本豪雨に伴う斜面崩壊の分布からみた斜面崩壊の免疫性",
+          "subtitle": "測量",
+          "date": "2023-08-10",
+          "modified": "2023-08-10",
+          "authors": "岩佐佳哉",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "misc_42332712",
+          "title": "GISデータからみた斜面崩壊の免疫性",
+          "subtitle": "GIS NEXT",
+          "date": "2023-04-25",
+          "modified": "2023-04-25",
+          "authors": "岩佐佳哉",
+          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "image": ""
+        },
+        {
+          "id": "misc_36689819",
+          "title": "2021年度東広島市広域交流型オンライン地域学習 : 2021年9月実践「さい害から身を守る：さい害でキケンなところ，さい害のサインをさがそう！」",
+          "subtitle": "EVRI研究プロジェクト叢書",
+          "date": "2022-03",
+          "modified": "2022-03",
+          "authors": "草原 和博, 熊原 康博, 宇ノ木 啓太, 大坂 遊, 草原 聡美, 吉田 純太郎, 岩佐 佳哉, 小栗 優貴, 横川 知司, 川本 吉太郎, 池田 優子, 今井 祐介, 川上 由美, 住谷 侑也, 正出 七瀬",
+          "url": "https://ir.lib.hiroshima-u.ac.jp/ja/list/HU_journals/BERP/10/--/item/52129",
+          "image": ""
+        },
+        {
+          "id": "misc_36689812",
+          "title": "2021年度東広島市広域交流型オンライン地域学習 : 2021年7月実践「スーパーと直売所，どこが違う？どこが同じ？」",
+          "subtitle": "EVRI研究プロジェクト叢書",
+          "date": "2022-03",
+          "modified": "2022-03",
+          "authors": "草原 和博, 宇ノ木 啓太, 大坂 遊, 草原 聡美, 吉田 純太郎, 岩佐 佳哉, 川本 吉太郎, 今井 祐介, 川上 由美, 正出 七瀬",
+          "url": "https://ir.lib.hiroshima-u.ac.jp/ja/list/HU_journals/BERP/9/--/item/52128",
+          "image": ""
+        },
+        {
+          "id": "misc_26124187",
+          "title": "西日本豪雨災害の水害碑建立と土石流発生履歴 : 広島県呉市冠崎地区を事例に",
+          "subtitle": "地理",
+          "date": "2019-11",
+          "modified": "2019-11",
+          "authors": "岩佐佳哉, 熊原康博",
+          "url": "http://www.kokon.co.jp/book/b487243.html",
+          "image": ""
+        },
+        {
+          "id": "misc_30569804",
+          "title": "平成30年7月豪雨による広島県の斜面崩壊の詳細分布図 <土石流・斜面災害班>",
+          "subtitle": "平成30年7月豪雨災害報告書",
+          "date": "2019-07",
+          "modified": "2019-07",
+          "authors": "後藤秀昭, 熊原康博, 竹内峻, 山中蛍, 村田翔, 岩佐佳哉, 元吉梨奈子, 新殿 栞, 中田 高",
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "key": "works",
+      "label": "Works(作品等)",
+      "items": [
+        {
+          "id": "works_55634481",
+          "title": "日本の気温ヒートマップ",
+          "subtitle": "",
+          "date": "2026-09-08",
+          "modified": "2026-09-08",
+          "authors": "",
+          "url": "https://yiwasa.github.io/japan-temperature-heatmap/",
+          "image": ""
+        },
+        {
+          "id": "works_53718175",
+          "title": "Webアプリ StereoPMTilesViewer",
+          "subtitle": "",
+          "date": "2026-05-21",
+          "modified": "2026-05-21",
+          "authors": "",
+          "url": "https://yiwasa.github.io/StereoPMTilesViewer/",
+          "image": "images/auto/works_53718175.png"
+        },
+        {
+          "id": "works_53199352",
+          "title": "QGISプラグイン Stereo-Image-Viewer",
+          "subtitle": "",
+          "date": "2026-03-31",
+          "modified": "2026-03-31",
+          "authors": "",
+          "url": "https://github.com/yiwasa/Stereo-Image-Viewer",
+          "image": "images/auto/works_53199352.png"
+        },
+        {
+          "id": "works_53199329",
+          "title": "QGISプラグイン Stereo MPI-RRIM Creator",
+          "subtitle": "",
+          "date": "2026-03-31",
+          "modified": "2026-03-31",
+          "authors": "",
+          "url": "https://github.com/yiwasa/Stereo-MPI-RRIM-Creator",
+          "image": "images/auto/works_53199329.png"
+        },
+        {
+          "id": "works_51971865",
+          "title": "QGISプラグイン PngTile2Dem",
+          "subtitle": "",
+          "date": "2025-12-18",
+          "modified": "2025-12-18",
+          "authors": "",
+          "url": "https://github.com/yiwasa/png_tile_2_dem",
+          "image": "images/auto/works_51971865.png"
+        },
+        {
+          "id": "works_48836196",
+          "title": "地理総合教材素材集「3-1-5-2 平成28年（2016年）熊本地震を通して活断層による地震災害の多様性とその防災・減災，人間活動との関係を考える」",
+          "subtitle": "",
+          "date": "2024-10-23",
+          "modified": "2024-10-23",
+          "authors": "",
+          "url": "https://www.chirisougou.geography-education.jp/global-map-gis/kumamoto-earthquake-2016-2/",
+          "image": "images/auto/works_48836196.png"
+        },
+        {
+          "id": "works_40450593",
+          "title": "東広島市「防災マップ」",
+          "subtitle": "",
+          "date": "2022-04",
+          "modified": "2022-04",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "works_40450406",
+          "title": "わたしたちがすむまち東広島市",
+          "subtitle": "",
+          "date": "2022-04",
+          "modified": "2022-04",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "works_41994623",
+          "title": "地域学習のためのデジタル資料集",
+          "subtitle": "",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "https://sites.google.com/view/higashihiroshima-data/top",
+          "image": "images/auto/works_41994623.png"
+        },
+        {
+          "id": "works_32000196",
+          "title": "東広島市地域学習用デジタルコンテンツ―のん太の学び場―「災害から身を守る」",
+          "subtitle": "",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "https://trc-adeac.trc.co.jp/Html/Home/3421205100/topg/study/page_8-2/page_0.html",
           "image": ""
         }
       ]
@@ -1156,6 +1348,142 @@
       ]
     },
     {
+      "key": "research_projects",
+      "label": "共同研究・競争的資金等の研究課題",
+      "items": [
+        {
+          "id": "research_projects_55115741",
+          "title": "令和８年熊本地震の発生過程と関連事象に関する総合調査",
+          "subtitle": "",
+          "date": "2026-08",
+          "modified": "2026-08",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-26K25624",
+          "image": ""
+        },
+        {
+          "id": "research_projects_50974673",
+          "title": "全国の原爆関連碑に関する学際的研究および平和教育の教材開発",
+          "subtitle": "",
+          "date": "2025-06-27",
+          "modified": "2025-06-27",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25K21881",
+          "image": ""
+        },
+        {
+          "id": "research_projects_51699045",
+          "title": "能登半島における地震と豪雨に伴う地形変化の追跡とハザード履歴，地形発達史の解明",
+          "subtitle": "",
+          "date": "2025-06",
+          "modified": "2025-06",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "research_projects_50506813",
+          "title": "「未災地」におけるCLAS-GNSSおよびHand-held Laser Scannerを用いたデジタルマッピングとその利活用",
+          "subtitle": "",
+          "date": "2025-06",
+          "modified": "2025-06",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "research_projects_49888060",
+          "title": "発生履歴に基づく数十年スケールにおける表層崩壊の再発可能性の検証",
+          "subtitle": "",
+          "date": "2025-04",
+          "modified": "2025-04",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25K16457",
+          "image": ""
+        },
+        {
+          "id": "research_projects_46831415",
+          "title": "自然災害発生地域における簡易LiDAR とCLASを用いたデジタルマッピングとその利活用",
+          "subtitle": "",
+          "date": "2024-06",
+          "modified": "2024-06",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/published_papers/51553776",
+          "image": ""
+        },
+        {
+          "id": "research_projects_51699035",
+          "title": "令和6年能登半島地震の海岸隆起地形における多次元高精細アーカイブと教育的活用",
+          "subtitle": "",
+          "date": "2024-04",
+          "modified": "2024-04",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "research_projects_48083623",
+          "title": "ウランバートル断層の地震ハザード評価と首都の被害軽減に資する防災啓発",
+          "subtitle": "",
+          "date": "2024-04",
+          "modified": "2024-04",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-24H00120",
+          "image": ""
+        },
+        {
+          "id": "research_projects_44063733",
+          "title": "モバイルLiDARを用いた突発的地形災害への革新的な調査手法の開発",
+          "subtitle": "",
+          "date": "2023-08",
+          "modified": "2023-08",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-23K18735",
+          "image": ""
+        },
+        {
+          "id": "research_projects_42642906",
+          "title": "ウランバートルの総合的地震危険度評価とモンゴルの広域活断層図作成",
+          "subtitle": "",
+          "date": "2021-04",
+          "modified": "2021-04",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21H04374",
+          "image": ""
+        },
+        {
+          "id": "research_projects_29421321",
+          "title": "湿潤変動帯における災害の発生履歴の解明に基づく実効性のある防災教育の構築",
+          "subtitle": "",
+          "date": "2020-04-24",
+          "modified": "2020-04-24",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-20J22288",
+          "image": ""
+        },
+        {
+          "id": "research_projects_45157839",
+          "title": "「地理総合」を見据えた防災教育プログラムの開発-昭和20年枕崎台風を事例に",
+          "subtitle": "",
+          "date": "2019",
+          "modified": "2019",
+          "authors": "",
+          "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-19H00134",
+          "image": ""
+        },
+        {
+          "id": "research_projects_26124512",
+          "title": "平成28年熊本地震に伴う地震断層に関する変動地形学的研究ー熊本県益城町堂園地区を対象に",
+          "subtitle": "",
+          "date": "",
+          "modified": "",
+          "authors": "",
+          "url": "https://api.researchmap.jp/yiwasa/published_papers/27900576",
+          "image": ""
+        }
+      ]
+    },
+    {
       "key": "media_coverage",
       "label": "メディア報道",
       "items": [
@@ -1645,6 +1973,102 @@
           "subtitle": "読売新聞",
           "date": "2018-10-05",
           "modified": "2018-10-05",
+          "authors": "",
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "key": "committee_memberships",
+      "label": "委員歴",
+      "items": [
+        {
+          "id": "committee_memberships_53199418",
+          "title": "九州地域災害対応拠点委員",
+          "subtitle": "日本地理学会災害対応委員会",
+          "date": "2026-04",
+          "modified": "2026-04",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_53717346",
+          "title": "委員",
+          "subtitle": "国土地理院火山防災地形調査（鶴見岳・伽藍岳）検討委員会",
+          "date": "2025",
+          "modified": "2025",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_46831511",
+          "title": "委員（副委員長）",
+          "subtitle": "大分県防災教育推進委員会",
+          "date": "2024-07",
+          "modified": "2024-07",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_46831517",
+          "title": "委員",
+          "subtitle": "大分県立日出支援学校防災教育モデル事業に関する実践委員会",
+          "date": "2024-06",
+          "modified": "2024-06",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_50217993",
+          "title": "委員",
+          "subtitle": "日本地理学会広報専門委員会",
+          "date": "2024",
+          "modified": "2024",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_46712064",
+          "title": "幹事",
+          "subtitle": "地理空間情報活用推進に関する九州地区産学官連携協議会",
+          "date": "2024",
+          "modified": "2024",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_42452547",
+          "title": "委員",
+          "subtitle": "地理科学学会編集専門委員会",
+          "date": "2023-06",
+          "modified": "2023-06",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_42437345",
+          "title": "委員",
+          "subtitle": "全国活断層帯情報整備検討委員会",
+          "date": "2023",
+          "modified": "2023",
+          "authors": "",
+          "url": "",
+          "image": ""
+        },
+        {
+          "id": "committee_memberships_32821413",
+          "title": "委員",
+          "subtitle": "地理科学学会集会専門委員会",
+          "date": "2018-06",
+          "modified": "2018-06",
           "authors": "",
           "url": "",
           "image": ""

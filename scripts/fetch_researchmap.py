@@ -19,6 +19,7 @@ CATEGORIES = [
     {"key": "published_papers", "label": "論文", "fetch_thumb": True},
     {"key": "books_etc", "label": "書籍等出版物", "fetch_thumb": True},
     {"key": "misc", "label": "MISC", "fetch_thumb": True},
+    {"key": "works", "label": "Works(作品等)", "fetch_thumb": True},
     {"key": "presentations", "label": "講演・口頭発表等", "fetch_thumb": False},
     {"key": "social_contribution", "label": "社会貢献活動", "fetch_thumb": False},
     {"key": "awards", "label": "受賞", "fetch_thumb": False},
@@ -356,10 +357,10 @@ def main():
 
     for cat in CATEGORIES:
         raw_items = fetch_category_items(cat["key"])
+        major_items = [raw for raw in raw_items if raw.get("major_achievement")]
+        target_items = major_items if major_items else raw_items
         parsed_items = []
-        for idx, raw in enumerate(raw_items):
-            if not raw.get("major_achievement"):
-                continue
+        for idx, raw in enumerate(target_items):
             item_id = extract_id(raw, cat["key"], idx)
             urls = extract_urls(raw)
             thumb_rel = ""

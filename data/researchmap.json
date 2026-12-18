@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "profile": {
     "name": "岩佐 佳哉",
     "affiliation": "福岡教育大学 教育学部 社会科教育研究ユニット 講師",
-    "avatar": "",
-    "bio": "<p><span style=\"font-size:12pt;\">2016年熊本地震を引き起こした布田川断層をはじめとする活断層、広島県における表層崩壊、2024年能登半島地震に伴う津波といったハザードの詳細な時空間分布を明らかにする研究を行っています。</span></p>\n<p><span style=\"font-size:12pt;\">また、ハザードの位置形状を詳細に把握するためのツールとして、低価格なモバイル3DスキャナーやCLAS-GNSS計測機器を適用することで、ハザードの可視化に取り組んでいます。</span></p>\n<p><span style=\"font-size:12pt;\">これらの自然地理学的手法やこれまでの災害を通して得られた知見を活かし、地域における災害の発生リスクを具体的に捉えることのできる防災・減災教育に取り組んでいます。</span></p>\n<p> </p>\n<p><span style=\"font-size:12pt;\"><img class=\"img-responsive nc3-img nc3-img-block center-block\" title=\"\" src=\"https://researchmap.jp/wysiwyg/image/download/396619/677751/big\" alt=\"\" /></span></p>",
+    "avatar": "images/auto/avatar.png",
+    "bio": "<p><span style=\"font-size:12pt;\">2016年熊本地震を引き起こした布田川断層をはじめとする活断層、広島県における表層崩壊、2024年能登半島地震に伴う津波といったハザードの詳細な時空間分布を明らかにする研究を行っています。</span></p>\n<p><span style=\"font-size:12pt;\">また、ハザードの位置形状を詳細に把握するためのツールとして、低価格なモバイル3DスキャナーやCLAS-GNSS計測機器を適用することで、ハザードの可視化に取り組んでいます。</span></p>\n<p><span style=\"font-size:12pt;\">これらの自然地理学的手法やこれまでの災害を通して得られた知見を活かし、地域における災害の発生リスクを具体的に捉えることのできる防災・減災教育に取り組んでいます。</span></p>\n<p> </p>\n<p><span style=\"font-size:12pt;\"><img alt=\"\" class=\"img-responsive nc3-img nc3-img-block center-block\" src=\"images/auto/bio_0.png\" title=\"\"/></span></p>",
     "url": "https://researchmap.jp/yiwasa"
   },
   "recent_updates": [
@@ -293,7 +293,7 @@
           "modified": "2023-03-27",
           "authors": "熊原康博, 岩佐佳哉",
           "url": "https://www.amazon.co.jp/dp/4904090403?linkCode=osi&th=1&psc=1",
-          "image": ""
+          "image": "images/auto/books_etc_41901017.png"
         },
         {
           "id": "books_etc_40149862",

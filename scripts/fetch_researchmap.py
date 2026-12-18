@@ -379,9 +379,19 @@ def fetch_profile():
         "bio": "",
         "url": page_url,
     }
+    if os.path.exists(DATA_PATH):
+        try:
+            with open(DATA_PATH, "r", encoding="utf-8") as f:
+                existing_profile = json.load(f).get("profile")
+            if isinstance(existing_profile, dict) and existing_profile:
+                default_profile = existing_profile
+        except Exception:
+            pass
+
     try:
         resp = requests.get(API_BASE, headers=HEADERS, timeout=20)
         if resp.status_code != 200:
+            print(f"[WARN] Failed to fetch profile API (status={resp.status_code}). Keeping existing profile.")
             return default_profile
         data = resp.json()
         family = pick_lang(data.get("family_name", ""))
@@ -409,6 +419,10 @@ def fetch_profile():
         avatar_path = os.path.join(AUTO_IMG_DIR, "avatar.png")
         if download_raw_image(avatar_url, avatar_path):
             avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
+        else:
+            print(f"[WARN] Failed to download avatar from {avatar_url}")
+            if os.path.exists(avatar_path):
+                avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
 
         bio_raw = pick_lang(data.get("profile", ""))
         bio_html = process_bio_html(bio_raw)
@@ -420,7 +434,8 @@ def fetch_profile():
             "bio": bio_html,
             "url": page_url,
         }
-    except Exception:
+    except Exception as e:
+        print(f"[WARN] Error fetching profile: {e}. Keeping existing profile.")
         return default_profile
 
 

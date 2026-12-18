@@ -270,63 +270,66 @@ def save_image_bytes(img_bytes, save_path):
     return True
 
 
-def try_fetch_thumbnail(urls, save_path):
+def try_fetch_thumbnail(urls, save_path, prefer_pdf=False):
     if os.path.exists(save_path):
         return True
     for url in urls:
+        target_url = url
         try:
             resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
-            if resp.status_code != 200:
-                continue
-            content_type = resp.headers.get("Content-Type", "").lower()
-            if "application/pdf" in content_type or resp.url.lower().endswith(".pdf"):
-                if save_pdf_first_page(resp.content, save_path):
-                    return True
-                continue
-            if "text/html" in content_type:
-                soup = BeautifulSoup(resp.text, "html.parser")
-                pdf_meta = soup.find("meta", attrs={"name": "citation_pdf_url"})
-                if pdf_meta and pdf_meta.get("content"):
-                    pdf_url = urljoin(resp.url, pdf_meta["content"].strip())
-                    try:
-                        pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=15)
-                        if pdf_resp.status_code == 200 and save_pdf_first_page(pdf_resp.content, save_path):
-                            return True
-                    except Exception:
-                        pass
-                for a_tag in soup.find_all("a", href=True):
-                    href = a_tag["href"].strip()
-                    if ".pdf" in href.lower():
-                        pdf_url = urljoin(resp.url, href)
+            if resp.status_code == 200:
+                target_url = resp.url
+                content_type = resp.headers.get("Content-Type", "").lower()
+                if "application/pdf" in content_type or target_url.lower().endswith(".pdf"):
+                    if save_pdf_first_page(resp.content, save_path):
+                        return True
+                    continue
+                if "text/html" in content_type:
+                    soup = BeautifulSoup(resp.text, "html.parser")
+                    if prefer_pdf:
+                        pdf_meta = soup.find("meta", attrs={"name": "citation_pdf_url"})
+                        if pdf_meta and pdf_meta.get("content"):
+                            pdf_url = urljoin(target_url, pdf_meta["content"].strip())
+                            try:
+                                pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=15)
+                                if pdf_resp.status_code == 200 and save_pdf_first_page(pdf_resp.content, save_path):
+                                    return True
+                            except Exception:
+                                pass
+                        for a_tag in soup.find_all("a", href=True):
+                            href = a_tag["href"].strip()
+                            if ".pdf" in href.lower():
+                                pdf_url = urljoin(target_url, href)
+                                try:
+                                    pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=15)
+                                    if (
+                                        pdf_resp.status_code == 200
+                                        and "pdf" in pdf_resp.headers.get("Content-Type", "").lower()
+                                        and save_pdf_first_page(pdf_resp.content, save_path)
+                                    ):
+                                        return True
+                                except Exception:
+                                    pass
+                                break
+                    og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find(
+                        "meta", attrs={"name": "twitter:image"}
+                    )
+                    if og_meta and og_meta.get("content"):
+                        img_url = urljoin(target_url, og_meta["content"].strip())
                         try:
-                            pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=15)
-                            if (
-                                pdf_resp.status_code == 200
-                                and "pdf" in pdf_resp.headers.get("Content-Type", "").lower()
-                                and save_pdf_first_page(pdf_resp.content, save_path)
-                            ):
+                            img_resp = requests.get(img_url, headers=HEADERS, timeout=15)
+                            if img_resp.status_code == 200 and save_image_bytes(img_resp.content, save_path):
                                 return True
                         except Exception:
                             pass
-                        break
-                og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find(
-                    "meta", attrs={"name": "twitter:image"}
-                )
-                if og_meta and og_meta.get("content"):
-                    img_url = urljoin(resp.url, og_meta["content"].strip())
-                    try:
-                        img_resp = requests.get(img_url, headers=HEADERS, timeout=15)
-                        if img_resp.status_code == 200 and save_image_bytes(img_resp.content, save_path):
-                            return True
-                    except Exception:
-                        pass
-                screenshot_url = f"https://image.thum.io/get/width/600/crop/450/noanimate/{resp.url}"
-                try:
-                    shot_resp = requests.get(screenshot_url, headers=HEADERS, timeout=25)
-                    if shot_resp.status_code == 200 and save_image_bytes(shot_resp.content, save_path):
-                        return True
-                except Exception:
-                    pass
+        except Exception:
+            pass
+
+        screenshot_url = f"https://image.thum.io/get/width/600/crop/450/noanimate/{target_url}"
+        try:
+            shot_resp = requests.get(screenshot_url, headers=HEADERS, timeout=25)
+            if shot_resp.status_code == 200 and save_image_bytes(shot_resp.content, save_path):
+                return True
         except Exception:
             continue
     return False
@@ -487,7 +490,11 @@ def main():
                 if isbns:
                     fetched = try_fetch_book_cover(isbns, thumb_path)
                 if not fetched and urls:
-                    fetched = try_fetch_thumbnail(urls, thumb_path)
+                    fetched = try_fetch_thumbnail(
+                        urls,
+                        thumb_path,
+                        prefer_pdf=(cat["key"] == "published_papers"),
+                    )
                 if fetched:
                     thumb_rel = f"{AUTO_IMG_DIR}/{item_id}.png"
             title = extract_title(raw)

@@ -8,27 +8,61 @@ from urllib.parse import urljoin
 import fitz
 import requests
 from bs4 import BeautifulSoup
-from PIL import Image
+from PIL import Image, ImageStat
 
 PERMALINK = "yiwasa"
 API_BASE = f"https://api.researchmap.jp/{PERMALINK}"
 DATA_PATH = "data/researchmap.json"
 AUTO_IMG_DIR = "images/auto"
+FORCE_REFRESH = os.environ.get("FORCE_REFRESH", "false").lower() == "true"
 
 CATEGORIES = [
-    {"key": "published_papers", "label": "論文", "fetch_thumb": True},
-    {"key": "books_etc", "label": "書籍等出版物", "fetch_thumb": True},
-    {"key": "misc", "label": "MISC", "fetch_thumb": True},
-    {"key": "works", "label": "Works(作品等)", "fetch_thumb": True},
-    {"key": "presentations", "label": "講演・口頭発表等", "fetch_thumb": False},
-    {"key": "social_contribution", "label": "社会貢献活動", "fetch_thumb": True},
-    {"key": "awards", "label": "受賞", "fetch_thumb": False},
-    {"key": "media_coverage", "label": "メディア報道", "fetch_thumb": True},
+    {"key": "published_papers", "label": "論文", "fetch_thumb": True, "thumb_policy": "pdf_only"},
+    {"key": "books_etc", "label": "書籍等出版物", "fetch_thumb": True, "thumb_policy": "book_or_web"},
+    {"key": "misc", "label": "MISC", "fetch_thumb": True, "thumb_policy": "web"},
+    {"key": "works", "label": "Works(作品等)", "fetch_thumb": True, "thumb_policy": "web"},
+    {"key": "presentations", "label": "講演・口頭発表等", "fetch_thumb": False, "thumb_policy": "none"},
+    {"key": "social_contribution", "label": "社会貢献活動", "fetch_thumb": True, "thumb_policy": "web"},
+    {"key": "awards", "label": "受賞", "fetch_thumb": False, "thumb_policy": "none"},
+    {"key": "media_coverage", "label": "メディア報道", "fetch_thumb": True, "thumb_policy": "web"},
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; ResearchmapPortfolioBot/1.0)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
+
+NG_TITLE_KEYWORDS = [
+    "404",
+    "not found",
+    "page not found",
+    "見つかりません",
+    "見つかりませんでした",
+    "存在しません",
+    "削除されました",
+    "移転しました",
+    "ページは移動",
+    "just a moment",
+    "attention required",
+    "verify you are human",
+    "are you a robot",
+    "ロボットではない",
+    "ロボットではありません",
+    "access denied",
+    "forbidden",
+    "service unavailable",
+    "error",
+]
+
+NG_BODY_KEYWORDS = [
+    "ページが見つかりません",
+    "お探しのページは見つかりませんでした",
+    "このページは移転しました",
+    "ページは移動しました",
+    "verify you are human",
+    "checking your browser before accessing",
+    "enable javascript and cookies to continue",
+    "私はロボットではありません",
+]
 
 
 def pick_lang(value):
@@ -130,14 +164,22 @@ def extract_authors(item):
 
 
 def extract_urls(item):
-    urls = []
+    non_doi_urls = []
+    doi_urls = []
+
     see_also = item.get("see_also", [])
     if isinstance(see_also, list):
         for entry in see_also:
             if isinstance(entry, dict) and entry.get("@id"):
                 url = str(entry["@id"]).strip()
-                if url.startswith("http") and url not in urls:
-                    urls.append(url)
+                if url.startswith("http"):
+                    if "doi.org/" in url.lower():
+                        if url not in doi_urls:
+                            doi_urls.append(url)
+                    else:
+                        if url not in non_doi_urls:
+                            non_doi_urls.append(url)
+
     identifiers = item.get("identifiers", {})
     if isinstance(identifiers, dict):
         dois = identifiers.get("doi", [])
@@ -145,9 +187,10 @@ def extract_urls(item):
             for doi in dois:
                 if doi:
                     doi_url = f"https://doi.org/{str(doi).strip()}"
-                    if doi_url not in urls:
-                        urls.append(doi_url)
-    return urls
+                    if doi_url not in doi_urls:
+                        doi_urls.append(doi_url)
+
+    return non_doi_urls + doi_urls
 
 
 def normalize_isbn(raw_isbn):
@@ -195,11 +238,81 @@ def extract_isbns(item):
     return isbns
 
 
+def is_valid_image(img):
+    w, h = img.size
+    if w < 100 or h < 100:
+        return False, f"too_small({w}x{h})"
+    aspect = max(w / h, h / w)
+    if aspect > 3.0:
+        return False, f"bad_aspect({w}x{h})"
+    rgb = img.convert("RGB")
+    stat = ImageStat.Stat(rgb)
+    max_stddev = max(stat.stddev)
+    if max_stddev < 12.0:
+        return False, f"blank_or_solid(stddev={max_stddev:.1f})"
+    return True, "ok"
+
+
+def save_webp(img, save_path, max_size=(600, 600), quality=82):
+    rgb = img.convert("RGB")
+    rgb.thumbnail(max_size)
+    rgb.save(save_path, format="WEBP", quality=quality, method=6)
+    return True
+
+
+def save_pdf_first_page(pdf_bytes, save_path):
+    doc = None
+    try:
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        if doc.page_count == 0:
+            return False, "empty_pdf"
+        page = doc.load_page(0)
+        pix = page.get_pixmap(matrix=fitz.Matrix(1.2, 1.2))
+        img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+        valid, reason = is_valid_image(img)
+        if not valid:
+            return False, reason
+        save_webp(img, save_path, max_size=(600, 800))
+        return True, "ok"
+    except Exception as e:
+        return False, f"pdf_error({type(e).__name__})"
+    finally:
+        if doc is not None:
+            doc.close()
+
+
+def save_image_bytes(img_bytes, save_path):
+    if not img_bytes or len(img_bytes) < 1500:
+        return False, "tiny_bytes"
+    try:
+        img = Image.open(io.BytesIO(img_bytes))
+        valid, reason = is_valid_image(img)
+        if not valid:
+            return False, reason
+        save_webp(img, save_path, max_size=(600, 600))
+        return True, "ok"
+    except Exception as e:
+        return False, f"img_error({type(e).__name__})"
+
+
+def detect_error_page(soup):
+    title_text = ""
+    if soup.title and soup.title.string:
+        title_text = soup.title.string.strip().lower()
+    for kw in NG_TITLE_KEYWORDS:
+        if kw in title_text:
+            return f"ng_title({kw})"
+
+    body_text = soup.get_text(" ", strip=True)[:2000].lower()
+    for kw in NG_BODY_KEYWORDS:
+        if kw in body_text:
+            return f"ng_body({kw})"
+
+    return None
+
+
 def try_fetch_book_cover(isbns, save_path):
-    if os.path.exists(save_path):
-        return True
     for isbn in isbns:
-        # 1. openBD（主にISBN-13対応）
         if len(isbn) == 13:
             try:
                 resp = requests.get(
@@ -213,21 +326,23 @@ def try_fetch_book_cover(isbns, save_path):
                         cover_url = (data[0].get("summary") or {}).get("cover", "")
                         if cover_url:
                             img_resp = requests.get(cover_url, headers=HEADERS, timeout=15)
-                            if img_resp.status_code == 200 and save_image_bytes(img_resp.content, save_path):
-                                return True
+                            if img_resp.status_code == 200:
+                                ok, _ = save_image_bytes(img_resp.content, save_path)
+                                if ok:
+                                    return True, "ISBN(openBD)"
             except Exception:
                 pass
 
-        # 2. 国立国会図書館サーチ（NDL）
         try:
             ndl_url = f"https://ndlsearch.ndl.go.jp/thumbnail/{isbn}.jpg"
             resp = requests.get(ndl_url, headers=HEADERS, timeout=15, allow_redirects=True)
-            if resp.status_code == 200 and save_image_bytes(resp.content, save_path):
-                return True
+            if resp.status_code == 200:
+                ok, _ = save_image_bytes(resp.content, save_path)
+                if ok:
+                    return True, "ISBN(NDL)"
         except Exception:
             pass
 
-        # 3. Google Books API
         try:
             gb_url = f"https://www.googleapis.com/books/v1/volumes?q=isbn:{isbn}"
             resp = requests.get(gb_url, headers=HEADERS, timeout=15)
@@ -239,63 +354,62 @@ def try_fetch_book_cover(isbns, save_path):
                     if img_url:
                         img_url = img_url.replace("http://", "https://")
                         img_resp = requests.get(img_url, headers=HEADERS, timeout=15)
-                        if img_resp.status_code == 200 and save_image_bytes(img_resp.content, save_path):
-                            return True
+                        if img_resp.status_code == 200:
+                            ok, _ = save_image_bytes(img_resp.content, save_path)
+                            if ok:
+                                return True, "ISBN(GoogleBooks)"
         except Exception:
             pass
-    return False
+    return False, "isbn_not_found"
 
 
-def save_pdf_first_page(pdf_bytes, save_path):
-    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-    if doc.page_count == 0:
-        doc.close()
-        return False
-    page = doc.load_page(0)
-    pix = page.get_pixmap(matrix=fitz.Matrix(1.2, 1.2))
-    img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-    img.thumbnail((600, 800))
-    img.save(save_path, format="PNG", optimize=True)
-    doc.close()
-    return True
+def try_fetch_thumbnail(urls, save_path, policy="web"):
+    prefer_pdf = policy == "pdf_only"
+    allow_screenshot = policy != "pdf_only"
+    last_reason = "no_url"
 
-
-def save_image_bytes(img_bytes, save_path):
-    img = Image.open(io.BytesIO(img_bytes))
-    if img.width < 100 or img.height < 100:
-        return False
-    img = img.convert("RGB")
-    img.thumbnail((600, 600))
-    img.save(save_path, format="PNG", optimize=True)
-    return True
-
-
-def try_fetch_thumbnail(urls, save_path, prefer_pdf=False):
-    if os.path.exists(save_path):
-        return True
     for url in urls:
         target_url = url
+        skip_screenshot = False
         try:
             resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
-            if resp.status_code == 200:
+            status = resp.status_code
+
+            if status in (404, 410) or status >= 500:
+                last_reason = f"http_{status}"
+                continue
+
+            if status == 200:
                 target_url = resp.url
                 content_type = resp.headers.get("Content-Type", "").lower()
+
                 if "application/pdf" in content_type or target_url.lower().endswith(".pdf"):
-                    if save_pdf_first_page(resp.content, save_path):
-                        return True
+                    ok, reason = save_pdf_first_page(resp.content, save_path)
+                    if ok:
+                        return True, "PDF(direct)"
+                    last_reason = reason
                     continue
+
                 if "text/html" in content_type:
                     soup = BeautifulSoup(resp.text, "html.parser")
+                    ng_reason = detect_error_page(soup)
+                    if ng_reason:
+                        last_reason = ng_reason
+                        continue
+
                     if prefer_pdf:
                         pdf_meta = soup.find("meta", attrs={"name": "citation_pdf_url"})
                         if pdf_meta and pdf_meta.get("content"):
                             pdf_url = urljoin(target_url, pdf_meta["content"].strip())
                             try:
                                 pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=15)
-                                if pdf_resp.status_code == 200 and save_pdf_first_page(pdf_resp.content, save_path):
-                                    return True
+                                if pdf_resp.status_code == 200:
+                                    ok, _ = save_pdf_first_page(pdf_resp.content, save_path)
+                                    if ok:
+                                        return True, "PDF(meta)"
                             except Exception:
                                 pass
+
                         for a_tag in soup.find_all("a", href=True):
                             href = a_tag["href"].strip()
                             if ".pdf" in href.lower():
@@ -305,12 +419,16 @@ def try_fetch_thumbnail(urls, save_path, prefer_pdf=False):
                                     if (
                                         pdf_resp.status_code == 200
                                         and "pdf" in pdf_resp.headers.get("Content-Type", "").lower()
-                                        and save_pdf_first_page(pdf_resp.content, save_path)
                                     ):
-                                        return True
+                                        ok, _ = save_pdf_first_page(pdf_resp.content, save_path)
+                                        if ok:
+                                            return True, "PDF(link)"
                                 except Exception:
                                     pass
                                 break
+                        last_reason = "pdf_not_found"
+                        continue
+
                     og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find(
                         "meta", attrs={"name": "twitter:image"}
                     )
@@ -318,21 +436,37 @@ def try_fetch_thumbnail(urls, save_path, prefer_pdf=False):
                         img_url = urljoin(target_url, og_meta["content"].strip())
                         try:
                             img_resp = requests.get(img_url, headers=HEADERS, timeout=15)
-                            if img_resp.status_code == 200 and save_image_bytes(img_resp.content, save_path):
-                                return True
+                            if img_resp.status_code == 200:
+                                ok, reason = save_image_bytes(img_resp.content, save_path)
+                                if ok:
+                                    return True, "OGP"
+                                last_reason = f"ogp_{reason}"
                         except Exception:
                             pass
-        except Exception:
-            pass
+            else:
+                last_reason = f"http_{status}"
+                if status in (401, 403):
+                    skip_screenshot = False
+                else:
+                    skip_screenshot = True
+        except Exception as e:
+            last_reason = f"req_{type(e).__name__}"
 
-        screenshot_url = f"https://image.thum.io/get/width/600/crop/450/noanimate/{target_url}"
-        try:
-            shot_resp = requests.get(screenshot_url, headers=HEADERS, timeout=25)
-            if shot_resp.status_code == 200 and save_image_bytes(shot_resp.content, save_path):
-                return True
-        except Exception:
-            continue
-    return False
+        if allow_screenshot and not skip_screenshot:
+            screenshot_url = f"https://image.thum.io/get/width/600/crop/450/wait/3/noanimate/{target_url}"
+            try:
+                shot_resp = requests.get(screenshot_url, headers=HEADERS, timeout=30)
+                if shot_resp.status_code == 200:
+                    ok, reason = save_image_bytes(shot_resp.content, save_path)
+                    if ok:
+                        return True, "Screenshot"
+                    last_reason = f"shot_{reason}"
+                else:
+                    last_reason = f"shot_http_{shot_resp.status_code}"
+            except Exception as e:
+                last_reason = f"shot_{type(e).__name__}"
+
+    return False, last_reason
 
 
 def download_raw_image(url, save_path):
@@ -341,15 +475,13 @@ def download_raw_image(url, save_path):
         if resp.status_code != 200:
             return False
         img = Image.open(io.BytesIO(resp.content))
-        img = img.convert("RGB")
-        img.thumbnail((800, 800))
-        img.save(save_path, format="PNG", optimize=True)
+        save_webp(img, save_path, max_size=(800, 800), quality=85)
         return True
     except Exception:
         return False
 
 
-def process_bio_html(bio_html):
+def process_bio_html(bio_html, used_files):
     if not bio_html:
         return ""
     soup = BeautifulSoup(bio_html, "html.parser")
@@ -358,9 +490,14 @@ def process_bio_html(bio_html):
         if not src:
             continue
         abs_url = urljoin("https://researchmap.jp/", src)
-        save_path = os.path.join(AUTO_IMG_DIR, f"bio_{idx}.png")
+        filename = f"bio_{idx}.webp"
+        save_path = os.path.join(AUTO_IMG_DIR, filename)
         if download_raw_image(abs_url, save_path):
-            img["src"] = f"{AUTO_IMG_DIR}/bio_{idx}.png"
+            img["src"] = f"{AUTO_IMG_DIR}/{filename}"
+            used_files.add(filename)
+        elif os.path.exists(save_path):
+            img["src"] = f"{AUTO_IMG_DIR}/{filename}"
+            used_files.add(filename)
         else:
             img["src"] = abs_url
     for a_tag in soup.find_all("a", href=True):
@@ -372,7 +509,7 @@ def process_bio_html(bio_html):
     return str(soup)
 
 
-def fetch_profile():
+def fetch_profile(used_files):
     os.makedirs(AUTO_IMG_DIR, exist_ok=True)
     page_url = f"https://researchmap.jp/{PERMALINK}"
     default_profile = {
@@ -395,6 +532,8 @@ def fetch_profile():
         resp = requests.get(API_BASE, headers=HEADERS, timeout=20)
         if resp.status_code != 200:
             print(f"[WARN] Failed to fetch profile API (status={resp.status_code}). Keeping existing profile.")
+            if default_profile.get("avatar"):
+                used_files.add(os.path.basename(default_profile["avatar"]))
             return default_profile
         data = resp.json()
         family = pick_lang(data.get("family_name", ""))
@@ -412,23 +551,32 @@ def fetch_profile():
         avatar_raw = data.get("avatar", "")
         if isinstance(avatar_raw, dict):
             avatar_raw = avatar_raw.get("@id", "") or avatar_raw.get("url", "")
-        avatar_url = ""
         if isinstance(avatar_raw, str) and avatar_raw.strip():
             avatar_url = urljoin("https://researchmap.jp/", avatar_raw.strip())
         else:
             avatar_url = f"https://researchmap.jp/{PERMALINK}/avatar.jpg"
 
         avatar_rel = ""
-        avatar_path = os.path.join(AUTO_IMG_DIR, "avatar.png")
+        avatar_filename = "avatar.webp"
+        avatar_path = os.path.join(AUTO_IMG_DIR, avatar_filename)
+        legacy_avatar_path = os.path.join(AUTO_IMG_DIR, "avatar.png")
+
         if download_raw_image(avatar_url, avatar_path):
+            avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
+            used_files.add(avatar_filename)
+        elif os.path.exists(avatar_path):
+            print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.webp.")
+            avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
+            used_files.add(avatar_filename)
+        elif os.path.exists(legacy_avatar_path):
+            print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.png.")
             avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
+            used_files.add("avatar.png")
         else:
             print(f"[WARN] Failed to download avatar from {avatar_url}")
-            if os.path.exists(avatar_path):
-                avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
 
         bio_raw = pick_lang(data.get("profile", ""))
-        bio_html = process_bio_html(bio_raw)
+        bio_html = process_bio_html(bio_raw, used_files)
 
         return {
             "name": full_name,
@@ -439,6 +587,8 @@ def fetch_profile():
         }
     except Exception as e:
         print(f"[WARN] Error fetching profile: {e}. Keeping existing profile.")
+        if default_profile.get("avatar"):
+            used_files.add(os.path.basename(default_profile["avatar"]))
         return default_profile
 
 
@@ -466,38 +616,78 @@ def fetch_category_items(category_key):
     return all_items
 
 
+def cleanup_unused_images(used_files):
+    removed = []
+    if not os.path.isdir(AUTO_IMG_DIR):
+        return removed
+    for fname in os.listdir(AUTO_IMG_DIR):
+        fpath = os.path.join(AUTO_IMG_DIR, fname)
+        if os.path.isfile(fpath) and fname not in used_files:
+            try:
+                os.remove(fpath)
+                removed.append(fname)
+            except Exception as e:
+                print(f"[WARN] Failed to remove unused file {fname}: {e}")
+    return removed
+
+
 def main():
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     os.makedirs(AUTO_IMG_DIR, exist_ok=True)
 
-    profile = fetch_profile()
+    print(f"[INFO] Start fetching researchmap data (FORCE_REFRESH={FORCE_REFRESH})")
+    used_files = set()
+    profile = fetch_profile(used_files)
     sections = []
     all_updates = []
+    summary_logs = []
 
     for cat in CATEGORIES:
         raw_items = fetch_category_items(cat["key"])
         major_items = [raw for raw in raw_items if raw.get("major_achievement")]
         target_items = major_items if major_items else raw_items
         parsed_items = []
+
         for idx, raw in enumerate(target_items):
             item_id = extract_id(raw, cat["key"], idx)
+            title = extract_title(raw)
             urls = extract_urls(raw)
             isbns = extract_isbns(raw) if cat["key"] == "books_etc" else []
             thumb_rel = ""
-            if cat["fetch_thumb"] and (urls or isbns):
-                thumb_path = os.path.join(AUTO_IMG_DIR, f"{item_id}.png")
-                fetched = False
-                if isbns:
-                    fetched = try_fetch_book_cover(isbns, thumb_path)
-                if not fetched and urls:
-                    fetched = try_fetch_thumbnail(
-                        urls,
-                        thumb_path,
-                        prefer_pdf=(cat["key"] == "published_papers"),
-                    )
-                if fetched:
-                    thumb_rel = f"{AUTO_IMG_DIR}/{item_id}.png"
-            title = extract_title(raw)
+
+            if cat["fetch_thumb"]:
+                thumb_filename = f"{item_id}.webp"
+                thumb_path = os.path.join(AUTO_IMG_DIR, thumb_filename)
+
+                if not FORCE_REFRESH and os.path.exists(thumb_path):
+                    thumb_rel = f"{AUTO_IMG_DIR}/{thumb_filename}"
+                    used_files.add(thumb_filename)
+                    summary_logs.append(f"[CACHE] {item_id} | {title[:30]}")
+                elif urls or isbns:
+                    fetched = False
+                    method = ""
+                    if isbns:
+                        fetched, method = try_fetch_book_cover(isbns, thumb_path)
+                    if not fetched and urls:
+                        fetched, method = try_fetch_thumbnail(
+                            urls,
+                            thumb_path,
+                            policy=cat["thumb_policy"],
+                        )
+                    if fetched:
+                        thumb_rel = f"{AUTO_IMG_DIR}/{thumb_filename}"
+                        used_files.add(thumb_filename)
+                        summary_logs.append(f"[OK:{method}] {item_id} | {title[:30]}")
+                    else:
+                        if FORCE_REFRESH and os.path.exists(thumb_path):
+                            try:
+                                os.remove(thumb_path)
+                            except Exception:
+                                pass
+                        summary_logs.append(f"[SKIP:{method}] {item_id} | {title[:30]}")
+                else:
+                    summary_logs.append(f"[SKIP:no_url_or_isbn] {item_id} | {title[:30]}")
+
             date_str = extract_date(raw)
             modified_raw = str(raw.get("modified", "")).strip()
             modified_date = modified_raw[:10] if len(modified_raw) >= 10 else date_str
@@ -522,6 +712,7 @@ def main():
                     "url": urls[0] if urls else "",
                 }
             )
+
         parsed_items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
         if parsed_items:
             sections.append(
@@ -536,6 +727,8 @@ def main():
         print("[WARN] No sections fetched. Keeping existing researchmap.json.")
         return
 
+    removed_files = cleanup_unused_images(used_files)
+
     all_updates.sort(key=lambda x: x["date"], reverse=True)
     jst = timezone(timedelta(hours=9))
     updated_at = datetime.now(jst).strftime("%Y-%m-%d")
@@ -549,6 +742,13 @@ def main():
 
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+
+    print("\n===== Thumbnail Fetch Summary =====")
+    for line in summary_logs:
+        print(line)
+    print(f"===== Cleanup: removed {len(removed_files)} unused file(s) =====")
+    for fname in removed_files:
+        print(f"[REMOVED] {fname}")
 
 
 if __name__ == "__main__":

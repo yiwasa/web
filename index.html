@@ -419,6 +419,7 @@
     }
 
     const NO_THUMB_SECTIONS = new Set(["presentations", "awards"]);
+    const NO_LINK_SECTIONS = new Set(["awards"]);
 
     function createCard(item, sectionLabel, sectionKey) {
       const card = document.createElement("article");
@@ -479,7 +480,7 @@
         body.appendChild(noteEl);
       }
 
-      if (item.url) {
+      if (item.url && !NO_LINK_SECTIONS.has(sectionKey)) {
         const footer = document.createElement("div");
         footer.className = "card-footer";
         const link = document.createElement("a");

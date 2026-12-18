@@ -224,6 +224,13 @@ def try_fetch_thumbnail(urls, save_path):
                             return True
                     except Exception:
                         pass
+                screenshot_url = f"https://image.thum.io/get/width/600/crop/450/noanimate/{resp.url}"
+                try:
+                    shot_resp = requests.get(screenshot_url, headers=HEADERS, timeout=25)
+                    if shot_resp.status_code == 200 and save_image_bytes(shot_resp.content, save_path):
+                        return True
+                except Exception:
+                    pass
         except Exception:
             continue
     return False

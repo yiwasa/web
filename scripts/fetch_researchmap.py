@@ -23,9 +23,7 @@ CATEGORIES = [
     {"key": "presentations", "label": "講演・口頭発表等", "fetch_thumb": False},
     {"key": "social_contribution", "label": "社会貢献活動", "fetch_thumb": False},
     {"key": "awards", "label": "受賞", "fetch_thumb": False},
-    {"key": "research_projects", "label": "共同研究・競争的資金等の研究課題", "fetch_thumb": False},
     {"key": "media_coverage", "label": "メディア報道", "fetch_thumb": False},
-    {"key": "committee_memberships", "label": "委員歴", "fetch_thumb": False},
 ]
 
 HEADERS = {

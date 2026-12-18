@@ -410,32 +410,36 @@
       return merged;
     }
 
-    function createCard(item, sectionLabel) {
+    const NO_THUMB_SECTIONS = new Set(["presentations", "awards"]);
+
+    function createCard(item, sectionLabel, sectionKey) {
       const card = document.createElement("article");
       card.className = "card";
 
-      const thumb = document.createElement("div");
-      thumb.className = "card-thumb";
-      if (item.image) {
-        const img = document.createElement("img");
-        img.src = item.image;
-        img.alt = item.title;
-        img.loading = "lazy";
-        img.onerror = function () {
-          thumb.innerHTML = "";
+      if (!NO_THUMB_SECTIONS.has(sectionKey)) {
+        const thumb = document.createElement("div");
+        thumb.className = "card-thumb";
+        if (item.image) {
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = item.title;
+          img.loading = "lazy";
+          img.onerror = function () {
+            thumb.innerHTML = "";
+            const ph = document.createElement("div");
+            ph.className = "card-placeholder";
+            ph.textContent = sectionLabel;
+            thumb.appendChild(ph);
+          };
+          thumb.appendChild(img);
+        } else {
           const ph = document.createElement("div");
           ph.className = "card-placeholder";
           ph.textContent = sectionLabel;
           thumb.appendChild(ph);
-        };
-        thumb.appendChild(img);
-      } else {
-        const ph = document.createElement("div");
-        ph.className = "card-placeholder";
-        ph.textContent = sectionLabel;
-        thumb.appendChild(ph);
+        }
+        card.appendChild(thumb);
       }
-      card.appendChild(thumb);
 
       const body = document.createElement("div");
       body.className = "card-body";
@@ -643,7 +647,7 @@
         sectionEl.appendChild(headerEl);
 
         for (const item of sec.items) {
-          row.appendChild(createCard(item, sec.label));
+          row.appendChild(createCard(item, sec.label, sec.key));
         }
 
         sectionEl.appendChild(row);

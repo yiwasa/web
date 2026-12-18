@@ -3,8 +3,8 @@
   "profile": {
     "name": "岩佐 佳哉",
     "affiliation": "福岡教育大学 教育学部 社会科教育研究ユニット 講師",
-    "avatar": "images/auto/avatar.png",
-    "bio": "<p><span style=\"font-size:12pt;\">2016年熊本地震を引き起こした布田川断層をはじめとする活断層、広島県における表層崩壊、2024年能登半島地震に伴う津波といったハザードの詳細な時空間分布を明らかにする研究を行っています。</span></p>\n<p><span style=\"font-size:12pt;\">また、ハザードの位置形状を詳細に把握するためのツールとして、低価格なモバイル3DスキャナーやCLAS-GNSS計測機器を適用することで、ハザードの可視化に取り組んでいます。</span></p>\n<p><span style=\"font-size:12pt;\">これらの自然地理学的手法やこれまでの災害を通して得られた知見を活かし、地域における災害の発生リスクを具体的に捉えることのできる防災・減災教育に取り組んでいます。</span></p>\n<p> </p>\n<p><span style=\"font-size:12pt;\"><img alt=\"\" class=\"img-responsive nc3-img nc3-img-block center-block\" src=\"images/auto/bio_0.png\" title=\"\"/></span></p>",
+    "avatar": "",
+    "bio": "<p><span style=\"font-size:12pt;\">2016年熊本地震を引き起こした布田川断層をはじめとする活断層、広島県における表層崩壊、2024年能登半島地震に伴う津波といったハザードの詳細な時空間分布を明らかにする研究を行っています。</span></p>\n<p><span style=\"font-size:12pt;\">また、ハザードの位置形状を詳細に把握するためのツールとして、低価格なモバイル3DスキャナーやCLAS-GNSS計測機器を適用することで、ハザードの可視化に取り組んでいます。</span></p>\n<p><span style=\"font-size:12pt;\">これらの自然地理学的手法やこれまでの災害を通して得られた知見を活かし、地域における災害の発生リスクを具体的に捉えることのできる防災・減災教育に取り組んでいます。</span></p>\n<p> </p>\n<p><span style=\"font-size:12pt;\"><img alt=\"\" class=\"img-responsive nc3-img nc3-img-block center-block\" src=\"https://researchmap.jp/wysiwyg/image/download/396619/677751/big\" title=\"\"/></span></p>",
     "url": "https://researchmap.jp/yiwasa"
   },
   "recent_updates": [
@@ -20,7 +20,7 @@
       "category_key": "misc",
       "category_label": "MISC",
       "title": "やさしい知識 全国整備が進む高解像度地形データとその利活用",
-      "url": ""
+      "url": "https://www.zenchiren.or.jp/jgca_geo-se/pdf/jgca168.pdf"
     },
     {
       "date": "2026-11-15",
@@ -117,7 +117,7 @@
           "modified": "2025-08-01",
           "authors": "Takuro Ogura, Hiroyuki Yamauchi, Tatsuto Aoki, Nobuhisa Matta, Kotaro Iizuka, Yoshiya Iwasa, Takayuki Takahashi, Kiyomi Hayashi, Tsuyoshi Hattanji, Takashi Oguchi",
           "url": "https://doi.org/10.20965/jdr.2025.p0401",
-          "image": ""
+          "image": "images/auto/published_papers_50778434.png"
         },
         {
           "id": "published_papers_50534802",
@@ -272,8 +272,8 @@
           "date": "2025-06-01",
           "modified": "2025-06-01",
           "authors": "",
-          "url": "",
-          "image": ""
+          "url": "https://www.asakura.co.jp/detail.php?book_code=16082&srsltid=AY6E9619HRRGIwowRpK3Ai46AiIcNCgqYeRqLGos9dpgZLpG6yxD3iU1",
+          "image": "images/auto/books_etc_50332149.png"
         },
         {
           "id": "books_etc_48307189",
@@ -312,7 +312,7 @@
           "date": "2022-08-15",
           "modified": "2022-08-15",
           "authors": "",
-          "url": "",
+          "url": "https://www.akashi.co.jp/book/b611183.html",
           "image": ""
         },
         {
@@ -322,8 +322,8 @@
           "date": "2022-08-07",
           "modified": "2022-08-07",
           "authors": "",
-          "url": "",
-          "image": ""
+          "url": "https://link.springer.com/book/10.1007/978-981-19-1150-7",
+          "image": "images/auto/books_etc_39595943.png"
         },
         {
           "id": "books_etc_36634670",
@@ -332,8 +332,8 @@
           "date": "2022-03",
           "modified": "2022-03",
           "authors": "",
-          "url": "",
-          "image": ""
+          "url": "https://shop.kumanichi-sv.net/shopdetail/000000001662/",
+          "image": "images/auto/books_etc_36634670.png"
         },
         {
           "id": "books_etc_33863634",
@@ -368,8 +368,8 @@
           "date": "2026-11-20",
           "modified": "2026-11-20",
           "authors": "岩佐佳哉",
-          "url": "",
-          "image": ""
+          "url": "https://www.zenchiren.or.jp/jgca_geo-se/pdf/jgca168.pdf",
+          "image": "images/auto/misc_55538643.png"
         },
         {
           "id": "misc_43616672",
@@ -896,7 +896,7 @@
           "date": "",
           "modified": "",
           "authors": "",
-          "url": "",
+          "url": "https://pentagon67.com/archives/11604",
           "image": ""
         },
         {
@@ -906,7 +906,7 @@
           "date": "",
           "modified": "",
           "authors": "",
-          "url": "",
+          "url": "https://asakura-highschool.ed.jp/2026/1105.html",
           "image": ""
         },
         {
@@ -936,7 +936,7 @@
           "date": "",
           "modified": "",
           "authors": "",
-          "url": "",
+          "url": "https://akama.wawawa.org/%e2%97%8f%ef%bc%88%e7%ac%ac%ef%bc%92%ef%bc%96%ef%bc%97%e5%8f%b7%ef%bc%89%e5%8d%b1%e9%99%ba%e7%ae%87%e6%89%80%e3%82%92%e3%81%bf%e3%82%93%e3%81%aa%e3%81%a7%e5%85%b1%e6%9c%89-%e9%98%b2%e7%81%bd%e7%a0%94/",
           "image": ""
         },
         {
@@ -956,7 +956,7 @@
           "date": "",
           "modified": "",
           "authors": "",
-          "url": "",
+          "url": "https://pentagon67.com/archives/11003",
           "image": ""
         },
         {
@@ -1368,7 +1368,7 @@
           "date": "2026-08-27",
           "modified": "2026-08-27",
           "authors": "",
-          "url": "",
+          "url": "https://www.jiji.com/jc/article?k=2026082700645&g=soc",
           "image": ""
         },
         {
@@ -1378,7 +1378,7 @@
           "date": "2026-08-21",
           "modified": "2026-08-21",
           "authors": "",
-          "url": "",
+          "url": "https://www.asahi.com/articles/DA3S16530305.html",
           "image": ""
         },
         {
@@ -1388,7 +1388,7 @@
           "date": "2026-08-10",
           "modified": "2026-08-10",
           "authors": "",
-          "url": "",
+          "url": "https://www.yomiuri.co.jp/science/20260809-GYT8T00070/",
           "image": ""
         },
         {

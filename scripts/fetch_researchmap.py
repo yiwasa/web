@@ -150,6 +150,102 @@ def extract_urls(item):
     return urls
 
 
+def normalize_isbn(raw_isbn):
+    return re.sub(r"[^0-9X]", "", str(raw_isbn).upper())
+
+
+def isbn10_to_13(isbn10):
+    core = "978" + isbn10[:9]
+    total = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(core))
+    check = (10 - (total % 10)) % 10
+    return core + str(check)
+
+
+def extract_isbns(item):
+    raw_list = []
+    identifiers = item.get("identifiers", {})
+    if isinstance(identifiers, dict):
+        for key in ("isbn", "isbn_13", "isbn_10", "ISBN"):
+            val = identifiers.get(key)
+            if isinstance(val, list):
+                raw_list.extend(val)
+            elif isinstance(val, (str, int)):
+                raw_list.append(val)
+    for key in ("isbn", "isbn_13", "isbn_10", "ISBN"):
+        val = item.get(key)
+        if isinstance(val, list):
+            raw_list.extend(val)
+        elif isinstance(val, (str, int)):
+            raw_list.append(val)
+
+    isbns = []
+    for raw in raw_list:
+        if not isinstance(raw, (str, int)):
+            continue
+        cleaned = normalize_isbn(raw)
+        if len(cleaned) == 13 and cleaned.isdigit():
+            if cleaned not in isbns:
+                isbns.append(cleaned)
+        elif len(cleaned) == 10 and cleaned[:9].isdigit() and (cleaned[9].isdigit() or cleaned[9] == "X"):
+            converted = isbn10_to_13(cleaned)
+            if converted not in isbns:
+                isbns.append(converted)
+            if cleaned not in isbns:
+                isbns.append(cleaned)
+    return isbns
+
+
+def try_fetch_book_cover(isbns, save_path):
+    if os.path.exists(save_path):
+        return True
+    for isbn in isbns:
+        # 1. openBD（主にISBN-13対応）
+        if len(isbn) == 13:
+            try:
+                resp = requests.get(
+                    f"https://api.openbd.jp/v1/get?isbn={isbn}",
+                    headers=HEADERS,
+                    timeout=15,
+                )
+                if resp.status_code == 200:
+                    data = resp.json()
+                    if isinstance(data, list) and data and isinstance(data[0], dict):
+                        cover_url = (data[0].get("summary") or {}).get("cover", "")
+                        if cover_url:
+                            img_resp = requests.get(cover_url, headers=HEADERS, timeout=15)
+                            if img_resp.status_code == 200 and save_image_bytes(img_resp.content, save_path):
+                                return True
+            except Exception:
+                pass
+
+        # 2. 国立国会図書館サーチ（NDL）
+        try:
+            ndl_url = f"https://ndlsearch.ndl.go.jp/thumbnail/{isbn}.jpg"
+            resp = requests.get(ndl_url, headers=HEADERS, timeout=15, allow_redirects=True)
+            if resp.status_code == 200 and save_image_bytes(resp.content, save_path):
+                return True
+        except Exception:
+            pass
+
+        # 3. Google Books API
+        try:
+            gb_url = f"https://www.googleapis.com/books/v1/volumes?q=isbn:{isbn}"
+            resp = requests.get(gb_url, headers=HEADERS, timeout=15)
+            if resp.status_code == 200:
+                items = resp.json().get("items", [])
+                if isinstance(items, list) and items and isinstance(items[0], dict):
+                    links = (items[0].get("volumeInfo") or {}).get("imageLinks") or {}
+                    img_url = links.get("thumbnail") or links.get("smallThumbnail") or ""
+                    if img_url:
+                        img_url = img_url.replace("http://", "https://")
+                        img_resp = requests.get(img_url, headers=HEADERS, timeout=15)
+                        if img_resp.status_code == 200 and save_image_bytes(img_resp.content, save_path):
+                            return True
+        except Exception:
+            pass
+    return False
+
+
 def save_pdf_first_page(pdf_bytes, save_path):
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     if doc.page_count == 0:
@@ -368,10 +464,16 @@ def main():
         for idx, raw in enumerate(target_items):
             item_id = extract_id(raw, cat["key"], idx)
             urls = extract_urls(raw)
+            isbns = extract_isbns(raw) if cat["key"] == "books_etc" else []
             thumb_rel = ""
-            if cat["fetch_thumb"] and urls:
+            if cat["fetch_thumb"] and (urls or isbns):
                 thumb_path = os.path.join(AUTO_IMG_DIR, f"{item_id}.png")
-                if try_fetch_thumbnail(urls, thumb_path):
+                fetched = False
+                if isbns:
+                    fetched = try_fetch_book_cover(isbns, thumb_path)
+                if not fetched and urls:
+                    fetched = try_fetch_thumbnail(urls, thumb_path)
+                if fetched:
                     thumb_rel = f"{AUTO_IMG_DIR}/{item_id}.png"
             title = extract_title(raw)
             date_str = extract_date(raw)

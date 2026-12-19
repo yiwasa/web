@@ -30,7 +30,9 @@ CATEGORIES = [
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; ResearchmapPortfolioBot/1.0)"
+    "User-Agent": "Mozilla/5.0 (compatible; ResearchmapPortfolioBot/1.0)",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
+    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
 
 NG_TITLE_KEYWORDS = [
@@ -405,13 +407,26 @@ def fetch_with_retry(url, timeout=20, retries=2):
         raise last_exc
 
 
+def expand_jstage_urls(urls):
+    expanded = []
+    for u in urls:
+        if "jstage.jst.go.jp/article/" in u and "/_article" in u:
+            pdf_candidate = re.sub(r"/_article.*$", "/_pdf", u)
+            if pdf_candidate not in expanded:
+                expanded.append(pdf_candidate)
+        if u not in expanded:
+            expanded.append(u)
+    return expanded
+
+
 def try_fetch_thumbnail(urls, save_path, policy="web"):
     prefer_pdf = policy in ("pdf_only", "pdf_or_web")
     pdf_only = policy == "pdf_only"
     allow_screenshot = policy != "pdf_only"
     last_reason = "no_url"
 
-    for url in urls:
+    target_urls = expand_jstage_urls(urls) if prefer_pdf else urls
+    for url in target_urls:
         yt_id = extract_youtube_id(url)
         if yt_id:
             for yt_img in (
@@ -616,23 +631,29 @@ def fetch_profile(used_files):
             avatar_url = f"https://researchmap.jp/{PERMALINK}/avatar.jpg"
 
         avatar_rel = ""
-        avatar_filename = "avatar.webp"
-        avatar_path = os.path.join(AUTO_IMG_DIR, avatar_filename)
-        legacy_avatar_path = os.path.join(AUTO_IMG_DIR, "avatar.png")
+        for manual_avatar in ("images/avatar.png", "images/avatar.jpg", "images/avatar.webp"):
+            if os.path.exists(manual_avatar):
+                avatar_rel = manual_avatar
+                break
 
-        if download_raw_image(avatar_url, avatar_path):
-            avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
-            used_files.add(avatar_filename)
-        elif os.path.exists(avatar_path):
-            print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.webp.")
-            avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
-            used_files.add(avatar_filename)
-        elif os.path.exists(legacy_avatar_path):
-            print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.png.")
-            avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
-            used_files.add("avatar.png")
-        else:
-            print(f"[WARN] Failed to download avatar from {avatar_url}")
+        if not avatar_rel:
+            avatar_filename = "avatar.webp"
+            avatar_path = os.path.join(AUTO_IMG_DIR, avatar_filename)
+            legacy_avatar_path = os.path.join(AUTO_IMG_DIR, "avatar.png")
+
+            if download_raw_image(avatar_url, avatar_path):
+                avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
+                used_files.add(avatar_filename)
+            elif os.path.exists(avatar_path):
+                print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.webp.")
+                avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
+                used_files.add(avatar_filename)
+            elif os.path.exists(legacy_avatar_path):
+                print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.png.")
+                avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
+                used_files.add("avatar.png")
+            else:
+                print(f"[WARN] Failed to download avatar from {avatar_url}")
 
         bio_raw = pick_lang(data.get("profile", ""))
         bio_html = process_bio_html(bio_raw, used_files)

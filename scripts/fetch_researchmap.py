@@ -455,7 +455,12 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
 
     target_urls = urls
     for url in target_urls:
+        orig_url = url
         url = resolve_doi_url(url)
+        if orig_url != url:
+            print(f"[DEBUG] DOI resolved: {orig_url} -> {url}")
+        elif "doi.org/" in orig_url.lower():
+            print(f"[DEBUG] DOI NOT resolved: {orig_url}")
         yt_id = extract_youtube_id(url)
         if yt_id:
             for yt_img in (
@@ -556,6 +561,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                         except Exception:
                             pass
             else:
+                print(f"[DEBUG] HTTP {status}: {url} (final: {resp.url})")
                 last_reason = f"http_{status}"
                 if status in (401, 403):
                     skip_screenshot = False

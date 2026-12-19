@@ -30,10 +30,13 @@ CATEGORIES = [
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; ResearchmapPortfolioBot/1.0)",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
+
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
 
 NG_TITLE_KEYWORDS = [
     "404",
@@ -386,15 +389,16 @@ def extract_youtube_id(url):
     return None
 
 
-def fetch_with_retry(url, timeout=45, retries=2):
+def fetch_with_retry(url, timeout=60, retries=3):
     last_exc = None
+    is_jstage = "jstage.jst.go.jp" in url.lower() or "doi.org/" in url.lower()
     for attempt in range(retries + 1):
         if attempt > 0:
-            time.sleep(5 * attempt)
-        elif "jstage.jst.go.jp" in url.lower() or "doi.org/" in url.lower():
-            time.sleep(3)
+            time.sleep(10 * attempt)
+        elif is_jstage:
+            time.sleep(6)
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
+            resp = SESSION.get(url, timeout=timeout, allow_redirects=True)
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
                 continue
             return resp
@@ -445,7 +449,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
         target_url = url
         skip_screenshot = False
         try:
-            resp = fetch_with_retry(url, timeout=45, retries=2)
+            resp = fetch_with_retry(url, timeout=60, retries=3)
             status = resp.status_code
 
             if status in (404, 410) or status >= 500:
@@ -471,34 +475,43 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                         continue
 
                     if prefer_pdf:
+                        pdf_candidates = []
+
                         pdf_meta = soup.find("meta", attrs={"name": "citation_pdf_url"})
                         if pdf_meta and pdf_meta.get("content"):
-                            pdf_url = urljoin(target_url, pdf_meta["content"].strip())
-                            try:
-                                pdf_resp = fetch_with_retry(pdf_url, timeout=45, retries=2)
-                                if pdf_resp.status_code == 200:
-                                    ok, _ = save_pdf_first_page(pdf_resp.content, save_path)
-                                    if ok:
-                                        return True, "PDF(meta)"
-                            except Exception:
-                                pass
+                            pdf_candidates.append(urljoin(target_url, pdf_meta["content"].strip()))
+
+                        if "jstage.jst.go.jp/article/" in target_url and "/_article" in target_url:
+                            pdf_candidates.append(re.sub(r"/_article.*$", "/_pdf", target_url))
 
                         for a_tag in soup.find_all("a", href=True):
                             href = a_tag["href"].strip()
-                            if ".pdf" in href.lower():
-                                pdf_url = urljoin(target_url, href)
-                                try:
-                                    pdf_resp = fetch_with_retry(pdf_url, timeout=45, retries=2)
-                                    if (
-                                        pdf_resp.status_code == 200
-                                        and "pdf" in pdf_resp.headers.get("Content-Type", "").lower()
-                                    ):
-                                        ok, _ = save_pdf_first_page(pdf_resp.content, save_path)
-                                        if ok:
-                                            return True, "PDF(link)"
-                                except Exception:
-                                    pass
+                            href_lower = href.lower()
+                            if ".pdf" in href_lower or "/_pdf" in href_lower:
+                                pdf_candidates.append(urljoin(target_url, href))
+
+                        seen = set()
+                        for pdf_url in pdf_candidates:
+                            if pdf_url in seen:
+                                continue
+                            seen.add(pdf_url)
+                            if len(seen) > 3:
                                 break
+                            try:
+                                pdf_resp = fetch_with_retry(pdf_url, timeout=60, retries=2)
+                                if (
+                                    pdf_resp.status_code == 200
+                                    and (
+                                        "pdf" in pdf_resp.headers.get("Content-Type", "").lower()
+                                        or pdf_resp.content[:4] == b"%PDF"
+                                    )
+                                ):
+                                    ok, _ = save_pdf_first_page(pdf_resp.content, save_path)
+                                    if ok:
+                                        return True, "PDF(extracted)"
+                            except Exception:
+                                pass
+
                         if pdf_only:
                             last_reason = "pdf_not_found"
                             continue

@@ -1,9 +1,10 @@
 from datetime import datetime, timedelta, timezone
+import html
 import io
 import json
 import os
 import re
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import fitz
 import requests
@@ -19,7 +20,7 @@ FORCE_REFRESH = os.environ.get("FORCE_REFRESH", "false").lower() == "true"
 CATEGORIES = [
     {"key": "published_papers", "label": "論文", "fetch_thumb": True, "thumb_policy": "pdf_only"},
     {"key": "books_etc", "label": "書籍等出版物", "fetch_thumb": True, "thumb_policy": "book_or_web"},
-    {"key": "misc", "label": "MISC", "fetch_thumb": True, "thumb_policy": "web"},
+    {"key": "misc", "label": "MISC", "fetch_thumb": True, "thumb_policy": "pdf_or_web"},
     {"key": "works", "label": "Works(作品等)", "fetch_thumb": True, "thumb_policy": "web"},
     {"key": "presentations", "label": "講演・口頭発表等", "fetch_thumb": False, "thumb_policy": "none"},
     {"key": "social_contribution", "label": "社会貢献活動", "fetch_thumb": True, "thumb_policy": "web"},
@@ -67,14 +68,14 @@ NG_BODY_KEYWORDS = [
 
 def pick_lang(value):
     if isinstance(value, str):
-        return value.strip()
+        return html.unescape(value).strip()
     if isinstance(value, dict):
         for lang in ("ja", "en"):
             if value.get(lang):
-                return str(value[lang]).strip()
+                return html.unescape(str(value[lang])).strip()
         for v in value.values():
             if v:
-                return str(v).strip()
+                return html.unescape(str(v)).strip()
     return ""
 
 
@@ -172,13 +173,16 @@ def extract_urls(item):
         for entry in see_also:
             if isinstance(entry, dict) and entry.get("@id"):
                 url = str(entry["@id"]).strip()
-                if url.startswith("http"):
-                    if "doi.org/" in url.lower():
-                        if url not in doi_urls:
-                            doi_urls.append(url)
-                    else:
-                        if url not in non_doi_urls:
-                            non_doi_urls.append(url)
+                if not url.startswith("http"):
+                    continue
+                if "api.researchmap.jp/" in url.lower():
+                    continue
+                if "doi.org/" in url.lower():
+                    if url not in doi_urls:
+                        doi_urls.append(url)
+                else:
+                    if url not in non_doi_urls:
+                        non_doi_urls.append(url)
 
     identifiers = item.get("identifiers", {})
     if isinstance(identifiers, dict):
@@ -363,12 +367,44 @@ def try_fetch_book_cover(isbns, save_path):
     return False, "isbn_not_found"
 
 
+def extract_youtube_id(url):
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+    if "youtu.be" in host:
+        vid = parsed.path.lstrip("/").split("/")[0]
+        return vid if vid else None
+    if "youtube.com" in host:
+        if parsed.path == "/watch":
+            qs = parse_qs(parsed.query)
+            return qs.get("v", [None])[0]
+        if parsed.path.startswith(("/embed/", "/shorts/")):
+            parts = parsed.path.strip("/").split("/")
+            return parts[1] if len(parts) > 1 else None
+    return None
+
+
 def try_fetch_thumbnail(urls, save_path, policy="web"):
-    prefer_pdf = policy == "pdf_only"
+    prefer_pdf = policy in ("pdf_only", "pdf_or_web")
+    pdf_only = policy == "pdf_only"
     allow_screenshot = policy != "pdf_only"
     last_reason = "no_url"
 
     for url in urls:
+        yt_id = extract_youtube_id(url)
+        if yt_id:
+            for yt_img in (
+                f"https://img.youtube.com/vi/{yt_id}/hqdefault.jpg",
+                f"https://img.youtube.com/vi/{yt_id}/mqdefault.jpg",
+            ):
+                try:
+                    yt_resp = requests.get(yt_img, headers=HEADERS, timeout=15)
+                    if yt_resp.status_code == 200:
+                        ok, _ = save_image_bytes(yt_resp.content, save_path)
+                        if ok:
+                            return True, "YouTube"
+                except Exception:
+                    pass
+
         target_url = url
         skip_screenshot = False
         try:
@@ -426,8 +462,9 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                                 except Exception:
                                     pass
                                 break
-                        last_reason = "pdf_not_found"
-                        continue
+                        if pdf_only:
+                            last_reason = "pdf_not_found"
+                            continue
 
                     og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find(
                         "meta", attrs={"name": "twitter:image"}

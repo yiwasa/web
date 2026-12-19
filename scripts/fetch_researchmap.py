@@ -417,21 +417,35 @@ def resolve_doi_url(url):
     doi = url[len("https://doi.org/"):].strip()
     if not doi:
         return url
+
     try:
         resp = requests.get(
-            f"https://doi.org/api/handles/{doi}",
+            f"https://api.japanlinkcenter.org/dois/{doi}",
             headers=HEADERS,
             timeout=15,
         )
         if resp.status_code == 200:
-            data = resp.json()
-            for entry in data.get("values", []):
-                if entry.get("type") == "URL":
-                    resolved = (entry.get("data") or {}).get("value", "")
-                    if isinstance(resolved, str) and resolved.startswith("http"):
-                        return resolved
+            data = resp.json().get("data") or {}
+            resolved = data.get("url", "")
+            if isinstance(resolved, str) and resolved.startswith("http"):
+                return resolved
     except Exception:
         pass
+
+    try:
+        resp = requests.get(
+            f"https://api.crossref.org/works/{doi}",
+            headers=HEADERS,
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            msg = resp.json().get("message") or {}
+            resolved = ((msg.get("resource") or {}).get("primary") or {}).get("URL", "")
+            if isinstance(resolved, str) and resolved.startswith("http"):
+                return resolved
+    except Exception:
+        pass
+
     return url
 
 

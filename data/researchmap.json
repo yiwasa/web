@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "profile": {
     "name": "岩佐 佳哉",
     "affiliation": "福岡教育大学 教育学部 社会科教育研究ユニット 講師",
@@ -27,21 +27,21 @@
       "category_key": "presentations",
       "category_label": "講演・口頭発表等",
       "title": "令和8年熊本地震に伴う地表地震断層の変位量分布と平成 28 年熊本地震断層の再変位",
-      "url": "https://api.researchmap.jp/yiwasa/research_projects/55115741"
+      "url": ""
     },
     {
       "date": "2026-11-14",
       "category_key": "presentations",
       "category_label": "講演・口頭発表等",
       "title": "モンゴル・ウランバートル西方のSongino断層におけるトレンチ調査",
-      "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623"
+      "url": ""
     },
     {
       "date": "2026-11",
       "category_key": "awards",
       "category_label": "受賞",
       "title": "若手優秀講演賞",
-      "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623"
+      "url": ""
     }
   ],
   "sections": [
@@ -52,7 +52,7 @@
         {
           "id": "published_papers_54948337",
           "title": "Rapid fluvial response to meter-scale coseismic coastal uplift during the 2024 Noto Peninsula earthquake",
-          "subtitle": "Communications Earth &amp; Environment",
+          "subtitle": "Communications Earth & Environment",
           "date": "2026-09-14",
           "modified": "2026-09-14",
           "authors": "Takayuki Takahashi, Takuro Ogura, Kotaro Iizuka, Yoshiya Iwasa, Yuichi S. Hayakawa, Tatsuto Aoki, Nobuhisa Matta",
@@ -67,7 +67,7 @@
           "modified": "2026-04-06",
           "authors": "Yoshiya Iwasa, Yasuhiro Kumahara, Yuya Sumitani, Yuichiro Tabuchi",
           "url": "https://seismica.library.mcgill.ca/article/download/2144/3440",
-          "image": ""
+          "image": "images/auto/published_papers_53247742.webp"
         },
         {
           "id": "published_papers_51567950",
@@ -97,7 +97,7 @@
           "modified": "2025-12-09",
           "authors": "岩佐 佳哉, 鶴成 悦久, 三﨑 貴弘, 山本 健太郎, 福田 昌代",
           "url": "https://www.jstage.jst.go.jp/article/ejgeo/20/2/20_302/_pdf",
-          "image": "images/auto/published_papers_51821616.webp"
+          "image": ""
         },
         {
           "id": "published_papers_51553776",
@@ -107,7 +107,7 @@
           "modified": "2025-10-25",
           "authors": "岩佐佳哉, 濱 侃, 杉田 暁, Luca C. Malatesta, 石村大輔, 中田 高",
           "url": "https://www.jstage.jst.go.jp/article/jgeography/134/5/134_134.527/_article/-char/ja/",
-          "image": "images/auto/published_papers_51553776.webp"
+          "image": ""
         },
         {
           "id": "published_papers_50778434",
@@ -117,7 +117,7 @@
           "modified": "2025-08-01",
           "authors": "Takuro Ogura, Hiroyuki Yamauchi, Tatsuto Aoki, Nobuhisa Matta, Kotaro Iizuka, Yoshiya Iwasa, Takayuki Takahashi, Kiyomi Hayashi, Tsuyoshi Hattanji, Takashi Oguchi",
           "url": "https://www.jstage.jst.go.jp/article/jdr/20/4/20_401/_article/-char/ja/",
-          "image": "images/auto/published_papers_50778434.webp"
+          "image": ""
         },
         {
           "id": "published_papers_50534802",
@@ -126,7 +126,7 @@
           "date": "2025-07-02",
           "modified": "2025-07-02",
           "authors": "Yoshiya Iwasa, Takashi Nakata, Yasuhiro Kumahara, Satoru Sugita, Akira Hama, Tatsuto Aoki",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/44063733",
+          "url": "https://doi.org/10.1186/s40623-025-02202-z",
           "image": ""
         },
         {
@@ -147,7 +147,7 @@
           "modified": "2023-09-21",
           "authors": "岩佐佳哉, 熊原康博",
           "url": "https://www.jstage.jst.go.jp/article/ejgeo/18/2/18_367/_pdf",
-          "image": "images/auto/published_papers_43523793.webp"
+          "image": ""
         },
         {
           "id": "published_papers_41012449",
@@ -156,7 +156,7 @@
           "date": "2022-12-26",
           "modified": "2022-12-26",
           "authors": "岩佐佳哉, 濱 侃, 中田 高, 熊原康博, 後藤秀昭, 山中 蛍",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "https://doi.org/10.11462/afr.2022.57_1",
           "image": ""
         },
         {
@@ -176,7 +176,7 @@
           "date": "2022-06",
           "modified": "2022-06",
           "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 石村大輔, 細矢卓志",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "https://doi.org/10.11462/afr.2022.56_47",
           "image": ""
         },
         {
@@ -187,7 +187,7 @@
           "modified": "2022-03",
           "authors": "岩佐佳哉",
           "url": "https://www.jstage.jst.go.jp/article/grj/95/2/95_123/_article/-char/ja",
-          "image": "images/auto/published_papers_36511914.webp"
+          "image": ""
         },
         {
           "id": "published_papers_36413147",
@@ -196,7 +196,7 @@
           "date": "2021-12",
           "modified": "2021-12",
           "authors": "岩佐佳哉, 杉山愛実, 村上正龍",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "https://doi.org/10.15027/52008",
           "image": ""
         },
         {
@@ -216,7 +216,7 @@
           "date": "2020-03",
           "modified": "2020-03",
           "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 中田 高",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/26124512",
+          "url": "https://doi.org/10.11462/afr.2020.52_1",
           "image": ""
         },
         {
@@ -388,8 +388,8 @@
           "date": "2023-08-10",
           "modified": "2023-08-10",
           "authors": "岩佐佳哉",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/misc_43308789.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "misc_42332712",
@@ -409,7 +409,7 @@
           "modified": "2022-03",
           "authors": "草原 和博, 熊原 康博, 宇ノ木 啓太, 大坂 遊, 草原 聡美, 吉田 純太郎, 岩佐 佳哉, 小栗 優貴, 横川 知司, 川本 吉太郎, 池田 優子, 今井 祐介, 川上 由美, 住谷 侑也, 正出 七瀬",
           "url": "https://ir.lib.hiroshima-u.ac.jp/ja/list/HU_journals/BERP/10/--/item/52129",
-          "image": "images/auto/misc_36689819.webp"
+          "image": ""
         },
         {
           "id": "misc_36689812",
@@ -419,7 +419,7 @@
           "modified": "2022-03",
           "authors": "草原 和博, 宇ノ木 啓太, 大坂 遊, 草原 聡美, 吉田 純太郎, 岩佐 佳哉, 川本 吉太郎, 今井 祐介, 川上 由美, 正出 七瀬",
           "url": "https://ir.lib.hiroshima-u.ac.jp/ja/list/HU_journals/BERP/9/--/item/52128",
-          "image": "images/auto/misc_36689812.webp"
+          "image": ""
         },
         {
           "id": "misc_26124187",
@@ -570,7 +570,7 @@
           "date": "2026-11-15",
           "modified": "2026-11-15",
           "authors": "岩佐佳哉, 熊原康博, 坂本大樹, 坂本文隆, 後藤秀昭, 原西絢太, 牧田智大, 森 渉, 中川 聡, 鳥井真之, 中埜貴元",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/55115741",
+          "url": "",
           "image": ""
         },
         {
@@ -580,7 +580,7 @@
           "date": "2026-11-14",
           "modified": "2026-11-14",
           "authors": "岩佐佳哉, 中田 高, 後藤秀昭, 鈴木康弘, Bayasgalan Amgalan, Narangerel Serdyanjiv, Battogtokh Davaasambuu",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623",
+          "url": "",
           "image": ""
         },
         {
@@ -620,7 +620,7 @@
           "date": "2025-11-15",
           "modified": "2025-11-15",
           "authors": "岩佐佳哉, 中田 高, 鈴木康弘, 後藤秀昭, Bayasgalan Amgalan, Narangerel Serdyanjiv",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623",
+          "url": "",
           "image": ""
         },
         {
@@ -650,7 +650,7 @@
           "date": "2024-11",
           "modified": "2024-11",
           "authors": "岩佐佳哉, 中田高, 熊原康博, 杉田暁, 濱 侃, 青木賢人",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/46831415",
+          "url": "",
           "image": ""
         },
         {
@@ -670,7 +670,7 @@
           "date": "2024-05-27",
           "modified": "2024-05-27",
           "authors": "岩佐佳哉, 中田 高, 熊原康博, 後藤秀昭, 山中 蛍, 鈴木康弘, 楮原京子",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/44063733",
+          "url": "",
           "image": ""
         },
         {
@@ -700,7 +700,7 @@
           "date": "2023-11-10",
           "modified": "2023-11-10",
           "authors": "岩佐佳哉, 熊原康博, 住谷侑也, 田渕雄一朗, 坂本文隆",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -720,7 +720,7 @@
           "date": "2023-06-03",
           "modified": "2023-06-03",
           "authors": "岩佐佳哉, 猪股雅美, 横川知司",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -730,7 +730,7 @@
           "date": "2022-09-25",
           "modified": "2022-09-25",
           "authors": "岩佐佳哉, 熊原康博",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "https://doi.org/10.14866/ajg.2022a.0_36",
           "image": ""
         },
         {
@@ -760,7 +760,7 @@
           "date": "2022-03-20",
           "modified": "2022-03-20",
           "authors": "岩佐佳哉, 濱 侃, 中田 高, 熊原康博, 後藤秀昭, 山中 蛍",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "https://doi.org/10.14866/ajg.2022s.0_108",
           "image": ""
         },
         {
@@ -770,7 +770,7 @@
           "date": "2021-12-14",
           "modified": "2021-12-14",
           "authors": "Yoshiya Iwasa",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -780,7 +780,7 @@
           "date": "2021-10-22",
           "modified": "2021-10-22",
           "authors": "岩佐佳哉, 山中 蛍, 後藤秀昭, 熊原康博, 中田 高",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -800,7 +800,7 @@
           "date": "2021-06-19",
           "modified": "2021-06-19",
           "authors": "岩佐佳哉, 杉山愛実, 村上正龍",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -810,7 +810,7 @@
           "date": "2021-03-27",
           "modified": "2021-03-27",
           "authors": "岩佐佳哉, 熊原康博",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "https://doi.org/10.14866/ajg.2021s.0_99",
           "image": ""
         },
         {
@@ -820,7 +820,7 @@
           "date": "2020-11-23",
           "modified": "2020-11-23",
           "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 細矢卓志, 竹内 峻, 佐藤拓実, 住谷侑也, 西口颯真",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -830,7 +830,7 @@
           "date": "2020-11-01",
           "modified": "2020-11-01",
           "authors": "岩佐佳哉",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "https://doi.org/10.14866/ajg.2020a.0_71",
           "image": ""
         },
         {
@@ -1146,8 +1146,8 @@
           "date": "",
           "modified": "",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/social_contribution_41461158.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "social_contribution_39852297",
@@ -1156,8 +1156,8 @@
           "date": "",
           "modified": "",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/social_contribution_39852297.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "social_contribution_35802360",
@@ -1166,8 +1166,8 @@
           "date": "",
           "modified": "",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/social_contribution_35802360.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "social_contribution_34095028",
@@ -1212,7 +1212,7 @@
           "date": "2026-11",
           "modified": "2026-11",
           "authors": "岩佐佳哉, 中田 高, 後藤秀昭, 鈴木康弘, Bayasgalan Amgalan, Narangerel Serdyanjiv, Battogtokh Davaasambuu",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/48083623",
+          "url": "",
           "image": ""
         },
         {
@@ -1232,7 +1232,7 @@
           "date": "2023-11",
           "modified": "2023-11",
           "authors": "岩佐佳哉, 熊原康博, 住谷侑也, 田渕雄一朗, 坂本文隆",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -1242,7 +1242,7 @@
           "date": "2023-03",
           "modified": "2023-03",
           "authors": "岩佐佳哉",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -1272,7 +1272,7 @@
           "date": "2022-06",
           "modified": "2022-06",
           "authors": "岩佐佳哉",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -1292,7 +1292,7 @@
           "date": "2021-06",
           "modified": "2021-06",
           "authors": "岩佐佳哉, 杉山愛実, 村上正龍",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -1302,7 +1302,7 @@
           "date": "2020-11",
           "modified": "2020-11",
           "authors": "岩佐佳哉, 熊原康博, 後藤秀昭, 細矢卓志, 竹内 峻, 佐藤拓実, 住谷侑也, 西口颯真",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
+          "url": "",
           "image": ""
         },
         {
@@ -1459,7 +1459,7 @@
           "modified": "2025-10-18",
           "authors": "",
           "url": "https://www.yomiuri.co.jp/local/ishikawa/news/20251017-OYTNT50259/",
-          "image": "images/auto/media_coverage_51492362.webp"
+          "image": ""
         },
         {
           "id": "media_coverage_51261784",
@@ -1468,8 +1468,8 @@
           "date": "2025-09-12",
           "modified": "2025-09-12",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/44063733",
-          "image": "images/auto/media_coverage_51261784.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "media_coverage_50807652",
@@ -1479,7 +1479,7 @@
           "modified": "2025-07-27",
           "authors": "",
           "url": "https://www.47news.jp/12925013.html",
-          "image": "images/auto/media_coverage_50807652.webp"
+          "image": ""
         },
         {
           "id": "media_coverage_50581560",
@@ -1499,7 +1499,7 @@
           "modified": "2025-01-28",
           "authors": "",
           "url": "https://youtu.be/XCC1_y7Pw98?si=ZPUlxLY7em8CSEwq&t=350",
-          "image": ""
+          "image": "images/auto/media_coverage_49028651.webp"
         },
         {
           "id": "media_coverage_49008795",
@@ -1528,8 +1528,8 @@
           "date": "2024-05-27",
           "modified": "2024-05-27",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/44063733",
-          "image": "images/auto/media_coverage_46642464.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "media_coverage_46354467",
@@ -1599,7 +1599,7 @@
           "modified": "2024-01-26",
           "authors": "",
           "url": "https://youtu.be/Ss4QQGNXlbU?si=pyUHcI-g27mQ-jBz",
-          "image": ""
+          "image": "images/auto/media_coverage_44526791.webp"
         },
         {
           "id": "media_coverage_44468244",
@@ -1688,8 +1688,8 @@
           "date": "2023-07-07",
           "modified": "2023-07-07",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/media_coverage_42771969.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "media_coverage_42674602",
@@ -1718,8 +1718,8 @@
           "date": "2022-12-12",
           "modified": "2022-12-12",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/media_coverage_40663577.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "media_coverage_39995003",
@@ -1738,8 +1738,8 @@
           "date": "2022-09-04",
           "modified": "2022-09-04",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/media_coverage_39852231.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "media_coverage_39838085",
@@ -1778,8 +1778,8 @@
           "date": "2021-11-19",
           "modified": "2021-11-19",
           "authors": "",
-          "url": "https://api.researchmap.jp/yiwasa/research_projects/29421321",
-          "image": "images/auto/media_coverage_45519932.webp"
+          "url": "",
+          "image": ""
         },
         {
           "id": "media_coverage_26124922",

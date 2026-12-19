@@ -386,13 +386,13 @@ def extract_youtube_id(url):
     return None
 
 
-def fetch_with_retry(url, timeout=20, retries=2):
+def fetch_with_retry(url, timeout=45, retries=2):
     last_exc = None
     for attempt in range(retries + 1):
         if attempt > 0:
-            time.sleep(2.5 * attempt)
+            time.sleep(5 * attempt)
         elif "jstage.jst.go.jp" in url.lower() or "doi.org/" in url.lower():
-            time.sleep(1.5)
+            time.sleep(3)
         try:
             resp = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
@@ -445,7 +445,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
         target_url = url
         skip_screenshot = False
         try:
-            resp = fetch_with_retry(url, timeout=20, retries=2)
+            resp = fetch_with_retry(url, timeout=45, retries=2)
             status = resp.status_code
 
             if status in (404, 410) or status >= 500:
@@ -475,7 +475,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                         if pdf_meta and pdf_meta.get("content"):
                             pdf_url = urljoin(target_url, pdf_meta["content"].strip())
                             try:
-                                pdf_resp = fetch_with_retry(pdf_url, timeout=20, retries=2)
+                                pdf_resp = fetch_with_retry(pdf_url, timeout=45, retries=2)
                                 if pdf_resp.status_code == 200:
                                     ok, _ = save_pdf_first_page(pdf_resp.content, save_path)
                                     if ok:
@@ -488,7 +488,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                             if ".pdf" in href.lower():
                                 pdf_url = urljoin(target_url, href)
                                 try:
-                                    pdf_resp = fetch_with_retry(pdf_url, timeout=20, retries=2)
+                                    pdf_resp = fetch_with_retry(pdf_url, timeout=45, retries=2)
                                     if (
                                         pdf_resp.status_code == 200
                                         and "pdf" in pdf_resp.headers.get("Content-Type", "").lower()

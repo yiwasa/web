@@ -3,7 +3,7 @@
   "profile": {
     "name": "岩佐 佳哉",
     "affiliation": "福岡教育大学 教育学部 社会科教育研究ユニット 講師",
-    "avatar": "images/auto/avatar.png",
+    "avatar": "",
     "bio": "<p><span style=\"font-size:12pt;\">2016年熊本地震を引き起こした布田川断層をはじめとする活断層、広島県における表層崩壊、2024年能登半島地震に伴う津波といったハザードの詳細な時空間分布を明らかにする研究を行っています。</span></p>\n<p><span style=\"font-size:12pt;\">また、ハザードの位置形状を詳細に把握するためのツールとして、低価格なモバイル3DスキャナーやCLAS-GNSS計測機器を適用することで、ハザードの可視化に取り組んでいます。</span></p>\n<p><span style=\"font-size:12pt;\">これらの自然地理学的手法やこれまでの災害を通して得られた知見を活かし、地域における災害の発生リスクを具体的に捉えることのできる防災・減災教育に取り組んでいます。</span></p>\n<p> </p>\n<p><span style=\"font-size:12pt;\"><img alt=\"\" class=\"img-responsive nc3-img nc3-img-block center-block\" src=\"https://researchmap.jp/wysiwyg/image/download/396619/677751/big\" title=\"\"/></span></p>",
     "url": "https://researchmap.jp/yiwasa"
   },
@@ -67,7 +67,7 @@
           "modified": "2026-04-06",
           "authors": "Yoshiya Iwasa, Yasuhiro Kumahara, Yuya Sumitani, Yuichiro Tabuchi",
           "url": "https://seismica.library.mcgill.ca/article/download/2144/3440",
-          "image": "images/auto/published_papers_53247742.webp"
+          "image": ""
         },
         {
           "id": "published_papers_51567950",
@@ -127,7 +127,7 @@
           "modified": "2025-07-02",
           "authors": "Yoshiya Iwasa, Takashi Nakata, Yasuhiro Kumahara, Satoru Sugita, Akira Hama, Tatsuto Aoki",
           "url": "https://doi.org/10.1186/s40623-025-02202-z",
-          "image": ""
+          "image": "images/auto/published_papers_50534802.webp"
         },
         {
           "id": "published_papers_48613269",
@@ -409,7 +409,7 @@
           "modified": "2022-03",
           "authors": "草原 和博, 熊原 康博, 宇ノ木 啓太, 大坂 遊, 草原 聡美, 吉田 純太郎, 岩佐 佳哉, 小栗 優貴, 横川 知司, 川本 吉太郎, 池田 優子, 今井 祐介, 川上 由美, 住谷 侑也, 正出 七瀬",
           "url": "https://ir.lib.hiroshima-u.ac.jp/ja/list/HU_journals/BERP/10/--/item/52129",
-          "image": ""
+          "image": "images/auto/misc_36689819.webp"
         },
         {
           "id": "misc_36689812",
@@ -419,7 +419,7 @@
           "modified": "2022-03",
           "authors": "草原 和博, 宇ノ木 啓太, 大坂 遊, 草原 聡美, 吉田 純太郎, 岩佐 佳哉, 川本 吉太郎, 今井 祐介, 川上 由美, 正出 七瀬",
           "url": "https://ir.lib.hiroshima-u.ac.jp/ja/list/HU_journals/BERP/9/--/item/52128",
-          "image": ""
+          "image": "images/auto/misc_36689812.webp"
         },
         {
           "id": "misc_26124187",

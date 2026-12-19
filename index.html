@@ -508,8 +508,9 @@
       document.getElementById("profile-affiliation").textContent = profile.affiliation || "";
 
       const avatarEl = document.getElementById("profile-avatar");
-      if (profile.avatar) {
-        avatarEl.src = profile.avatar;
+      const avatarSrc = profile.avatar || "images/avatar.jpg";
+      if (avatarSrc) {
+        avatarEl.src = avatarSrc;
         avatarEl.style.display = "block";
         avatarEl.onerror = function () {
           avatarEl.style.display = "none";

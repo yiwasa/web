@@ -389,14 +389,14 @@ def extract_youtube_id(url):
     return None
 
 
-def fetch_with_retry(url, timeout=60, retries=3):
+def fetch_with_retry(url, timeout=20, retries=1):
     last_exc = None
     is_jstage = "jstage.jst.go.jp" in url.lower() or "doi.org/" in url.lower()
     for attempt in range(retries + 1):
         if attempt > 0:
-            time.sleep(10 * attempt)
+            time.sleep(5)
         elif is_jstage:
-            time.sleep(6)
+            time.sleep(2)
         try:
             resp = SESSION.get(url, timeout=timeout, allow_redirects=True)
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
@@ -429,7 +429,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
     allow_screenshot = policy != "pdf_only"
     last_reason = "no_url"
 
-    target_urls = expand_jstage_urls(urls) if prefer_pdf else urls
+    target_urls = urls
     for url in target_urls:
         yt_id = extract_youtube_id(url)
         if yt_id:

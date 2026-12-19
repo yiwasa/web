@@ -30,7 +30,7 @@ CATEGORIES = [
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (compatible; ResearchmapPortfolioBot/1.0)",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
@@ -411,44 +411,6 @@ def fetch_with_retry(url, timeout=20, retries=1):
         raise last_exc
 
 
-def resolve_doi_url(url):
-    if not url.lower().startswith("https://doi.org/"):
-        return url
-    doi = url[len("https://doi.org/"):].strip()
-    if not doi:
-        return url
-
-    try:
-        resp = requests.get(
-            f"https://api.japanlinkcenter.org/dois/{doi}",
-            headers=HEADERS,
-            timeout=15,
-        )
-        if resp.status_code == 200:
-            data = resp.json().get("data") or {}
-            resolved = data.get("url", "")
-            if isinstance(resolved, str) and resolved.startswith("http"):
-                return resolved
-    except Exception:
-        pass
-
-    try:
-        resp = requests.get(
-            f"https://api.crossref.org/works/{doi}",
-            headers=HEADERS,
-            timeout=15,
-        )
-        if resp.status_code == 200:
-            msg = resp.json().get("message") or {}
-            resolved = ((msg.get("resource") or {}).get("primary") or {}).get("URL", "")
-            if isinstance(resolved, str) and resolved.startswith("http"):
-                return resolved
-    except Exception:
-        pass
-
-    return url
-
-
 def expand_jstage_urls(urls):
     expanded = []
     for u in urls:
@@ -469,12 +431,6 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
 
     target_urls = urls
     for url in target_urls:
-        orig_url = url
-        url = resolve_doi_url(url)
-        if orig_url != url:
-            print(f"[DEBUG] DOI resolved: {orig_url} -> {url}")
-        elif "doi.org/" in orig_url.lower():
-            print(f"[DEBUG] DOI NOT resolved: {orig_url}")
         yt_id = extract_youtube_id(url)
         if yt_id:
             for yt_img in (

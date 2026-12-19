@@ -411,6 +411,30 @@ def fetch_with_retry(url, timeout=20, retries=1):
         raise last_exc
 
 
+def resolve_doi_url(url):
+    if not url.lower().startswith("https://doi.org/"):
+        return url
+    doi = url[len("https://doi.org/"):].strip()
+    if not doi:
+        return url
+    try:
+        resp = requests.get(
+            f"https://doi.org/api/handles/{doi}",
+            headers=HEADERS,
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            for entry in data.get("values", []):
+                if entry.get("type") == "URL":
+                    resolved = (entry.get("data") or {}).get("value", "")
+                    if isinstance(resolved, str) and resolved.startswith("http"):
+                        return resolved
+    except Exception:
+        pass
+    return url
+
+
 def expand_jstage_urls(urls):
     expanded = []
     for u in urls:
@@ -431,6 +455,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
 
     target_urls = urls
     for url in target_urls:
+        url = resolve_doi_url(url)
         yt_id = extract_youtube_id(url)
         if yt_id:
             for yt_img in (

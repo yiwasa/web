@@ -4,6 +4,7 @@ import io
 import json
 import os
 import re
+import time
 from urllib.parse import parse_qs, urljoin, urlparse
 
 import fitz
@@ -383,6 +384,27 @@ def extract_youtube_id(url):
     return None
 
 
+def fetch_with_retry(url, timeout=20, retries=2):
+    last_exc = None
+    for attempt in range(retries + 1):
+        if attempt > 0:
+            time.sleep(2.5 * attempt)
+        elif "jstage.jst.go.jp" in url.lower() or "doi.org/" in url.lower():
+            time.sleep(1.5)
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
+                continue
+            return resp
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+            last_exc = e
+            if attempt < retries:
+                continue
+            raise
+    if last_exc:
+        raise last_exc
+
+
 def try_fetch_thumbnail(urls, save_path, policy="web"):
     prefer_pdf = policy in ("pdf_only", "pdf_or_web")
     pdf_only = policy == "pdf_only"
@@ -408,7 +430,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
         target_url = url
         skip_screenshot = False
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
+            resp = fetch_with_retry(url, timeout=20, retries=2)
             status = resp.status_code
 
             if status in (404, 410) or status >= 500:
@@ -438,7 +460,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                         if pdf_meta and pdf_meta.get("content"):
                             pdf_url = urljoin(target_url, pdf_meta["content"].strip())
                             try:
-                                pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=15)
+                                pdf_resp = fetch_with_retry(pdf_url, timeout=20, retries=2)
                                 if pdf_resp.status_code == 200:
                                     ok, _ = save_pdf_first_page(pdf_resp.content, save_path)
                                     if ok:
@@ -451,7 +473,7 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                             if ".pdf" in href.lower():
                                 pdf_url = urljoin(target_url, href)
                                 try:
-                                    pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=15)
+                                    pdf_resp = fetch_with_retry(pdf_url, timeout=20, retries=2)
                                     if (
                                         pdf_resp.status_code == 200
                                         and "pdf" in pdf_resp.headers.get("Content-Type", "").lower()

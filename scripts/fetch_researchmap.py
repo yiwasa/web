@@ -11,9 +11,10 @@ import fitz
 import requests
 from bs4 import BeautifulSoup
 from PIL import Image, ImageStat
+from playwright.sync_api import sync_playwright
 
 PERMALINK = "yiwasa"
-API_BASE = f"https://api.researchmap.jp/{PERMALINK}"
+WEB_BASE = f"https://researchmap.jp/{PERMALINK}"
 DATA_PATH = "data/researchmap.json"
 AUTO_IMG_DIR = "images/auto"
 FORCE_REFRESH = os.environ.get("FORCE_REFRESH", "false").lower() == "true"
@@ -35,178 +36,54 @@ HEADERS = {
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
 
-API_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Accept": "application/json",
-    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
-}
-
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
 NG_TITLE_KEYWORDS = [
-    "404",
-    "not found",
-    "page not found",
-    "見つかりません",
-    "見つかりませんでした",
-    "存在しません",
-    "削除されました",
-    "移転しました",
-    "ページは移動",
-    "just a moment",
-    "attention required",
-    "verify you are human",
-    "are you a robot",
-    "ロボットではない",
-    "ロボットではありません",
-    "access denied",
-    "forbidden",
-    "service unavailable",
-    "error",
+    "404", "not found", "page not found", "見つかりません", "見つかりませんでした",
+    "存在しません", "削除されました", "移転しました", "ページは移動",
+    "just a moment", "attention required", "verify you are human", "are you a robot",
+    "ロボットではない", "ロボットではありません", "access denied", "forbidden",
+    "service unavailable", "error",
 ]
 
 NG_BODY_KEYWORDS = [
-    "ページが見つかりません",
-    "お探しのページは見つかりませんでした",
-    "このページは移転しました",
-    "ページは移動しました",
-    "verify you are human",
-    "checking your browser before accessing",
-    "enable javascript and cookies to continue",
-    "私はロボットではありません",
+    "ページが見つかりません", "お探しのページは見つかりませんでした",
+    "このページは移転しました", "ページは移動しました",
+    "verify you are human", "checking your browser before accessing",
+    "enable javascript and cookies to continue", "私はロボットではありません",
 ]
 
 
-def pick_lang(value):
-    if isinstance(value, str):
-        return html.unescape(value).strip()
-    if isinstance(value, dict):
-        for lang in ("ja", "en"):
-            if value.get(lang):
-                return html.unescape(str(value[lang])).strip()
-        for v in value.values():
-            if v:
-                return html.unescape(str(v)).strip()
+def parse_jp_date(text):
+    """'2026年9月14日' や '2026年1月' などを 'YYYY-MM-DD' 形式に変換する"""
+    if not text:
+        return ""
+    m = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
+    if m:
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    m = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月", text)
+    if m:
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-01"
+    m = re.search(r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})", text)
+    if m:
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    m = re.search(r"(\d{4})[-/](\d{1,2})", text)
+    if m:
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-01"
+    m = re.search(r"\b(19|20)\d{2}\b", text)
+    if m:
+        return f"{m.group(0)}-01-01"
     return ""
 
 
-def extract_id(item, category_key, index):
-    raw_id = item.get("@id", "")
-    if raw_id:
-        tail = raw_id.rstrip("/").split("/")[-1]
+def extract_id_from_href(href, category_key, index):
+    if href:
+        tail = href.split("?")[0].rstrip("/").split("/")[-1]
         safe_tail = re.sub(r"[^a-zA-Z0-9_-]", "", tail)
-        if safe_tail:
+        if safe_tail and safe_tail != category_key:
             return f"{category_key}_{safe_tail}"
     return f"{category_key}_{index}"
-
-
-def extract_title(item):
-    title_keys = [
-        "paper_title",
-        "book_title",
-        "presentation_title",
-        "award_name",
-        "research_project_title",
-        "social_contribution_title",
-        "media_coverage_title",
-        "committee_name",
-        "work_title",
-        "event",
-        "title",
-    ]
-    for key in title_keys:
-        if key in item:
-            text = pick_lang(item[key])
-            if text:
-                return text
-    return "(タイトルなし)"
-
-
-def extract_subtitle(item):
-    sub_keys = [
-        "publication_name",
-        "event",
-        "publisher",
-        "association",
-        "offerer",
-        "media_coverage_event",
-        "promoter",
-    ]
-    for key in sub_keys:
-        if key in item:
-            text = pick_lang(item[key])
-            if text:
-                return text
-    return ""
-
-
-def extract_date(item):
-    date_keys = [
-        "publication_date",
-        "from_date",
-        "award_date",
-        "date",
-    ]
-    for key in date_keys:
-        val = item.get(key)
-        if isinstance(val, str) and val.strip():
-            return val.strip()
-    return ""
-
-
-def extract_authors(item):
-    authors_field = item.get("authors") or item.get("presenters") or item.get("winners")
-    if not authors_field:
-        return ""
-    names = []
-    if isinstance(authors_field, dict):
-        author_list = authors_field.get("ja") or authors_field.get("en") or []
-    elif isinstance(authors_field, list):
-        author_list = authors_field
-    else:
-        author_list = []
-    for a in author_list:
-        if isinstance(a, dict):
-            name = a.get("name") or pick_lang(a)
-            if name:
-                names.append(name)
-        elif isinstance(a, str):
-            names.append(a)
-    return ", ".join(names)
-
-
-def extract_urls(item):
-    non_doi_urls = []
-    doi_urls = []
-
-    see_also = item.get("see_also", [])
-    if isinstance(see_also, list):
-        for entry in see_also:
-            if isinstance(entry, dict) and entry.get("@id"):
-                url = str(entry["@id"]).strip()
-                if not url.startswith("http"):
-                    continue
-                if "api.researchmap.jp/" in url.lower():
-                    continue
-                if "doi.org/" in url.lower():
-                    if url not in doi_urls:
-                        doi_urls.append(url)
-                else:
-                    if url not in non_doi_urls:
-                        non_doi_urls.append(url)
-
-    identifiers = item.get("identifiers", {})
-    if isinstance(identifiers, dict):
-        dois = identifiers.get("doi", [])
-        if isinstance(dois, list):
-            for doi in dois:
-                if doi:
-                    doi_url = f"https://doi.org/{str(doi).strip()}"
-                    if doi_url not in doi_urls:
-                        doi_urls.append(doi_url)
-
-    return non_doi_urls + doi_urls
 
 
 def normalize_isbn(raw_isbn):
@@ -220,28 +97,12 @@ def isbn10_to_13(isbn10):
     return core + str(check)
 
 
-def extract_isbns(item):
-    raw_list = []
-    identifiers = item.get("identifiers", {})
-    if isinstance(identifiers, dict):
-        for key in ("isbn", "isbn_13", "isbn_10", "ISBN"):
-            val = identifiers.get(key)
-            if isinstance(val, list):
-                raw_list.extend(val)
-            elif isinstance(val, (str, int)):
-                raw_list.append(val)
-    for key in ("isbn", "isbn_13", "isbn_10", "ISBN"):
-        val = item.get(key)
-        if isinstance(val, list):
-            raw_list.extend(val)
-        elif isinstance(val, (str, int)):
-            raw_list.append(val)
-
+def extract_isbns_from_text(text):
     isbns = []
-    for raw in raw_list:
-        if not isinstance(raw, (str, int)):
-            continue
-        cleaned = normalize_isbn(raw)
+    if not text:
+        return isbns
+    for m in re.finditer(r"ISBN[-:\s]*([0-9X\-]{10,17})", text, re.IGNORECASE):
+        cleaned = normalize_isbn(m.group(1))
         if len(cleaned) == 13 and cleaned.isdigit():
             if cleaned not in isbns:
                 isbns.append(cleaned)
@@ -318,12 +179,10 @@ def detect_error_page(soup):
     for kw in NG_TITLE_KEYWORDS:
         if kw in title_text:
             return f"ng_title({kw})"
-
     body_text = soup.get_text(" ", strip=True)[:2000].lower()
     for kw in NG_BODY_KEYWORDS:
         if kw in body_text:
             return f"ng_body({kw})"
-
     return None
 
 
@@ -331,11 +190,7 @@ def try_fetch_book_cover(isbns, save_path):
     for isbn in isbns:
         if len(isbn) == 13:
             try:
-                resp = requests.get(
-                    f"https://api.openbd.jp/v1/get?isbn={isbn}",
-                    headers=HEADERS,
-                    timeout=15,
-                )
+                resp = requests.get(f"https://api.openbd.jp/v1/get?isbn={isbn}", headers=HEADERS, timeout=15)
                 if resp.status_code == 200:
                     data = resp.json()
                     if isinstance(data, list) and data and isinstance(data[0], dict):
@@ -348,7 +203,6 @@ def try_fetch_book_cover(isbns, save_path):
                                     return True, "ISBN(openBD)"
             except Exception:
                 pass
-
         try:
             ndl_url = f"https://ndlsearch.ndl.go.jp/thumbnail/{isbn}.jpg"
             resp = requests.get(ndl_url, headers=HEADERS, timeout=15, allow_redirects=True)
@@ -358,7 +212,6 @@ def try_fetch_book_cover(isbns, save_path):
                     return True, "ISBN(NDL)"
         except Exception:
             pass
-
         try:
             gb_url = f"https://www.googleapis.com/books/v1/volumes?q=isbn:{isbn}"
             resp = requests.get(gb_url, headers=HEADERS, timeout=15)
@@ -387,8 +240,7 @@ def extract_youtube_id(url):
         return vid if vid else None
     if "youtube.com" in host:
         if parsed.path == "/watch":
-            qs = parse_qs(parsed.query)
-            return qs.get("v", [None])[0]
+            return parse_qs(parsed.query).get("v", [None])[0]
         if parsed.path.startswith(("/embed/", "/shorts/")):
             parts = parsed.path.strip("/").split("/")
             return parts[1] if len(parts) > 1 else None
@@ -417,26 +269,13 @@ def fetch_with_retry(url, timeout=20, retries=1):
         raise last_exc
 
 
-def expand_jstage_urls(urls):
-    expanded = []
-    for u in urls:
-        if "jstage.jst.go.jp/article/" in u and "/_article" in u:
-            pdf_candidate = re.sub(r"/_article.*$", "/_pdf", u)
-            if pdf_candidate not in expanded:
-                expanded.append(pdf_candidate)
-        if u not in expanded:
-            expanded.append(u)
-    return expanded
-
-
 def try_fetch_thumbnail(urls, save_path, policy="web"):
     prefer_pdf = policy in ("pdf_only", "pdf_or_web")
     pdf_only = policy == "pdf_only"
     allow_screenshot = policy != "pdf_only"
     last_reason = "no_url"
 
-    target_urls = urls
-    for url in target_urls:
+    for url in urls:
         yt_id = extract_youtube_id(url)
         if yt_id:
             for yt_img in (
@@ -455,47 +294,37 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
         target_url = url
         skip_screenshot = False
         try:
-            resp = fetch_with_retry(url, timeout=60, retries=3)
+            resp = fetch_with_retry(url, timeout=60, retries=2)
             status = resp.status_code
-
             if status in (404, 410) or status >= 500:
                 last_reason = f"http_{status}"
                 continue
-
             if status == 200:
                 target_url = resp.url
                 content_type = resp.headers.get("Content-Type", "").lower()
-
                 if "application/pdf" in content_type or target_url.lower().endswith(".pdf"):
                     ok, reason = save_pdf_first_page(resp.content, save_path)
                     if ok:
                         return True, "PDF(direct)"
                     last_reason = reason
                     continue
-
                 if "text/html" in content_type:
                     soup = BeautifulSoup(resp.text, "html.parser")
                     ng_reason = detect_error_page(soup)
                     if ng_reason:
                         last_reason = ng_reason
                         continue
-
                     if prefer_pdf:
                         pdf_candidates = []
-
                         pdf_meta = soup.find("meta", attrs={"name": "citation_pdf_url"})
                         if pdf_meta and pdf_meta.get("content"):
                             pdf_candidates.append(urljoin(target_url, pdf_meta["content"].strip()))
-
                         if "jstage.jst.go.jp/article/" in target_url and "/_article" in target_url:
                             pdf_candidates.append(re.sub(r"/_article.*$", "/_pdf", target_url))
-
                         for a_tag in soup.find_all("a", href=True):
                             href = a_tag["href"].strip()
-                            href_lower = href.lower()
-                            if ".pdf" in href_lower or "/_pdf" in href_lower:
+                            if ".pdf" in href.lower() or "/_pdf" in href.lower():
                                 pdf_candidates.append(urljoin(target_url, href))
-
                         seen = set()
                         for pdf_url in pdf_candidates:
                             if pdf_url in seen:
@@ -517,11 +346,9 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                                         return True, "PDF(extracted)"
                             except Exception:
                                 pass
-
                         if pdf_only:
                             last_reason = "pdf_not_found"
                             continue
-
                     og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find(
                         "meta", attrs={"name": "twitter:image"}
                     )
@@ -537,12 +364,8 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
                         except Exception:
                             pass
             else:
-                print(f"[DEBUG] HTTP {status}: {url} (final: {resp.url})")
                 last_reason = f"http_{status}"
-                if status in (401, 403):
-                    skip_screenshot = False
-                else:
-                    skip_screenshot = True
+                skip_screenshot = status not in (401, 403)
         except Exception as e:
             last_reason = f"req_{type(e).__name__}"
 
@@ -563,156 +386,156 @@ def try_fetch_thumbnail(urls, save_path, policy="web"):
     return False, last_reason
 
 
-def download_raw_image(url, save_path):
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True)
-        if resp.status_code != 200:
-            return False
-        img = Image.open(io.BytesIO(resp.content))
-        save_webp(img, save_path, max_size=(800, 800), quality=85)
-        return True
-    except Exception:
-        return False
+def pw_get_html(page, url, retries=2):
+    """PlaywrightでURLを開き、200であればHTMLを返す"""
+    for attempt in range(retries + 1):
+        try:
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            status = resp.status if resp else 0
+            if status == 200:
+                time.sleep(0.8)
+                return page.content()
+            print(f"[WARN] HTTP {status} for {url} (attempt {attempt + 1})")
+        except Exception as e:
+            print(f"[WARN] Playwright error for {url}: {e} (attempt {attempt + 1})")
+        time.sleep(2)
+    return ""
 
 
-def process_bio_html(bio_html, used_files):
-    if not bio_html:
-        return ""
-    soup = BeautifulSoup(bio_html, "html.parser")
-    for idx, img in enumerate(soup.find_all("img")):
-        src = img.get("src", "").strip()
-        if not src:
-            continue
-        abs_url = urljoin("https://researchmap.jp/", src)
-        filename = f"bio_{idx}.webp"
-        save_path = os.path.join(AUTO_IMG_DIR, filename)
-        if download_raw_image(abs_url, save_path):
-            img["src"] = f"{AUTO_IMG_DIR}/{filename}"
-            used_files.add(filename)
-        elif os.path.exists(save_path):
-            img["src"] = f"{AUTO_IMG_DIR}/{filename}"
-            used_files.add(filename)
-        else:
-            img["src"] = abs_url
-    for a_tag in soup.find_all("a", href=True):
-        href = a_tag["href"].strip()
-        if href.startswith("/"):
-            a_tag["href"] = urljoin("https://researchmap.jp/", href)
-        a_tag["target"] = "_blank"
-        a_tag["rel"] = "noopener noreferrer"
-    return str(soup)
-
-
-def fetch_profile(used_files):
-    os.makedirs(AUTO_IMG_DIR, exist_ok=True)
-    page_url = f"https://researchmap.jp/{PERMALINK}"
+def parse_existing_profile():
     default_profile = {
         "name": PERMALINK,
         "affiliation": "",
         "avatar": "",
         "bio": "",
-        "url": page_url,
+        "url": WEB_BASE,
     }
     if os.path.exists(DATA_PATH):
         try:
             with open(DATA_PATH, "r", encoding="utf-8") as f:
-                existing_profile = json.load(f).get("profile")
-            if isinstance(existing_profile, dict) and existing_profile:
-                default_profile = existing_profile
+                existing = json.load(f).get("profile")
+            if isinstance(existing, dict) and existing:
+                return existing
         except Exception:
             pass
-
-    try:
-        resp = requests.get(API_BASE, headers=API_HEADERS, timeout=20)
-        if resp.status_code != 200:
-            print(f"[WARN] Failed to fetch profile API (status={resp.status_code}). Keeping existing profile.")
-            if default_profile.get("avatar"):
-                used_files.add(os.path.basename(default_profile["avatar"]))
-            return default_profile
-        data = resp.json()
-        family = pick_lang(data.get("family_name", ""))
-        given = pick_lang(data.get("given_name", ""))
-        full_name = f"{family} {given}".strip() or PERMALINK
-        affiliation = ""
-        affs = data.get("affiliations", [])
-        if isinstance(affs, list) and affs:
-            aff_obj = affs[0].get("affiliation", {})
-            section_obj = affs[0].get("section", {})
-            job_obj = affs[0].get("job", {})
-            parts = [pick_lang(aff_obj), pick_lang(section_obj), pick_lang(job_obj)]
-            affiliation = " ".join([p for p in parts if p])
-
-        avatar_raw = data.get("avatar", "")
-        if isinstance(avatar_raw, dict):
-            avatar_raw = avatar_raw.get("@id", "") or avatar_raw.get("url", "")
-        if isinstance(avatar_raw, str) and avatar_raw.strip():
-            avatar_url = urljoin("https://researchmap.jp/", avatar_raw.strip())
-        else:
-            avatar_url = f"https://researchmap.jp/{PERMALINK}/avatar.jpg"
-
-        avatar_rel = ""
-        for manual_avatar in ("images/avatar.png", "images/avatar.jpg", "images/avatar.webp"):
-            if os.path.exists(manual_avatar):
-                avatar_rel = manual_avatar
-                break
-
-        if not avatar_rel:
-            avatar_filename = "avatar.webp"
-            avatar_path = os.path.join(AUTO_IMG_DIR, avatar_filename)
-            legacy_avatar_path = os.path.join(AUTO_IMG_DIR, "avatar.png")
-
-            if download_raw_image(avatar_url, avatar_path):
-                avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
-                used_files.add(avatar_filename)
-            elif os.path.exists(avatar_path):
-                print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.webp.")
-                avatar_rel = f"{AUTO_IMG_DIR}/{avatar_filename}"
-                used_files.add(avatar_filename)
-            elif os.path.exists(legacy_avatar_path):
-                print(f"[WARN] Failed to download avatar from {avatar_url}. Keeping existing avatar.png.")
-                avatar_rel = f"{AUTO_IMG_DIR}/avatar.png"
-                used_files.add("avatar.png")
-            else:
-                print(f"[WARN] Failed to download avatar from {avatar_url}")
-
-        bio_raw = pick_lang(data.get("profile", ""))
-        bio_html = process_bio_html(bio_raw, used_files)
-
-        return {
-            "name": full_name,
-            "affiliation": affiliation,
-            "avatar": avatar_rel,
-            "bio": bio_html,
-            "url": page_url,
-        }
-    except Exception as e:
-        print(f"[WARN] Error fetching profile: {e}. Keeping existing profile.")
-        if default_profile.get("avatar"):
-            used_files.add(os.path.basename(default_profile["avatar"]))
-        return default_profile
+    return default_profile
 
 
-def fetch_category_items(category_key):
+def fetch_profile_via_pw(page, used_files):
+    profile = parse_existing_profile()
+    if profile.get("avatar"):
+        used_files.add(os.path.basename(profile["avatar"]))
+
+    html_text = pw_get_html(page, WEB_BASE)
+    if not html_text:
+        print("[WARN] Failed to load profile page. Keeping existing profile.")
+        return profile
+
+    soup = BeautifulSoup(html_text, "html.parser")
+    name_el = soup.select_one("h1.rm-researcher-name")
+    if name_el:
+        profile["name"] = name_el.get_text(" ", strip=True)
+
+    # 既存のプロフィール文・アバターを維持（必要に応じて手動画像優先）
+    for manual_avatar in ("images/avatar.png", "images/avatar.jpg", "images/avatar.webp"):
+        if os.path.exists(manual_avatar):
+            profile["avatar"] = manual_avatar
+            break
+    profile["url"] = WEB_BASE
+    return profile
+
+
+def parse_category_page(html_text, category_key):
+    soup = BeautifulSoup(html_text, "html.parser")
+    items = []
+    for li in soup.select("ul.rm-cv-list-group > li.list-group-item"):
+        title_a = li.select_one("a.rm-cv-list-title")
+        if not title_a:
+            continue
+        title = html.unescape(title_a.get_text(" ", strip=True))
+        href = title_a.get("href", "").strip()
+        detail_url = urljoin("https://researchmap.jp/", href) if href else ""
+        item_id = extract_id_from_href(href, category_key, len(items))
+
+        author_el = li.select_one("div.rm-cv-list-author")
+        authors = html.unescape(author_el.get_text(" ", strip=True)) if author_el else ""
+
+        content_div = li.select_one("div.rm-cv-list-content")
+        subtitle = ""
+        date_str = ""
+        isbns = []
+        if content_div:
+            full_text = html.unescape(content_div.get_text(" ", strip=True))
+            date_str = parse_jp_date(full_text)
+            isbns = extract_isbns_from_text(full_text)
+            # タイトル行と著者行の次にある行をsubtitle候補として取得
+            child_divs = content_div.find_all("div", recursive=False)
+            if len(child_divs) >= 3:
+                raw_sub = html.unescape(child_divs[2].get_text(" ", strip=True))
+                # 末尾のラベル（査読有り・筆頭著者など）を除去
+                for badge in child_divs[2].select("span.rm-cv-list-label"):
+                    raw_sub = raw_sub.replace(badge.get_text(strip=True), "")
+                subtitle = re.sub(r"\s+", " ", raw_sub).strip()
+
+        # 外部リンク（DOIや出版社URLなど）が一覧にある場合は優先収集
+        ext_urls = []
+        for a_tag in li.select("a[href]"):
+            ahref = a_tag.get("href", "").strip()
+            if ahref.startswith("http") and "researchmap.jp/" not in ahref.lower():
+                if ahref not in ext_urls:
+                    ext_urls.append(ahref)
+        if detail_url and not ext_urls:
+            ext_urls.append(detail_url)
+
+        items.append(
+            {
+                "id": item_id,
+                "title": title,
+                "subtitle": subtitle,
+                "date": date_str,
+                "modified": date_str,
+                "authors": authors,
+                "urls": ext_urls,
+                "isbns": isbns,
+                "detail_url": detail_url,
+            }
+        )
+    return items, soup
+
+
+def fetch_category_items_via_pw(page, category_key):
     all_items = []
+    seen_ids = set()
     start = 1
     limit = 100
+
     while True:
-        url = f"{API_BASE}/{category_key}?limit={limit}&start={start}"
-        try:
-            resp = requests.get(url, headers=API_HEADERS, timeout=20)
-            if resp.status_code != 200:
-                break
-            data = resp.json()
-            items = data.get("items", [])
-            if not items:
-                break
-            all_items.extend(items)
-            total = data.get("total_items", len(all_items))
-            start += limit
-            if start > total:
-                break
-        except Exception:
+        url = f"{WEB_BASE}/{category_key}?limit={limit}&start={start}"
+        html_text = pw_get_html(page, url)
+        if not html_text:
             break
+        items, soup = parse_category_page(html_text, category_key)
+        if not items:
+            break
+        new_count = 0
+        for it in items:
+            if it["id"] not in seen_ids:
+                seen_ids.add(it["id"])
+                all_items.append(it)
+                new_count += 1
+        if new_count == 0:
+            break
+
+        # 次のページが存在するか確認
+        next_start = start + limit
+        has_next = any(
+            f"start={next_start}" in (a.get("href") or "")
+            for a in soup.select("ul.pagination a[href]")
+        )
+        if not has_next:
+            break
+        start = next_start
+
     return all_items
 
 
@@ -735,93 +558,103 @@ def main():
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     os.makedirs(AUTO_IMG_DIR, exist_ok=True)
 
-    print(f"[INFO] Start fetching researchmap data (FORCE_REFRESH={FORCE_REFRESH})")
+    print(f"[INFO] Start fetching researchmap web pages via Playwright (FORCE_REFRESH={FORCE_REFRESH})")
     used_files = set()
-    profile = fetch_profile(used_files)
     sections = []
     all_updates = []
     summary_logs = []
 
-    for cat in CATEGORIES:
-        raw_items = fetch_category_items(cat["key"])
-        major_items = [raw for raw in raw_items if raw.get("major_achievement")]
-        target_items = major_items if major_items else raw_items
-        parsed_items = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=False,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
+        context = browser.new_context(locale="ja-JP")
+        page = context.new_page()
 
-        for idx, raw in enumerate(target_items):
-            item_id = extract_id(raw, cat["key"], idx)
-            title = extract_title(raw)
-            urls = extract_urls(raw)
-            isbns = extract_isbns(raw) if cat["key"] == "books_etc" else []
-            thumb_rel = ""
+        profile = fetch_profile_via_pw(page, used_files)
 
-            if cat["fetch_thumb"]:
-                thumb_filename = f"{item_id}.webp"
-                thumb_path = os.path.join(AUTO_IMG_DIR, thumb_filename)
+        for cat in CATEGORIES:
+            print(f"[INFO] Fetching category: {cat['key']} ({cat['label']})")
+            raw_items = fetch_category_items_via_pw(page, cat["key"])
+            parsed_items = []
 
-                if not FORCE_REFRESH and os.path.exists(thumb_path):
-                    thumb_rel = f"{AUTO_IMG_DIR}/{thumb_filename}"
-                    used_files.add(thumb_filename)
-                    summary_logs.append(f"[CACHE] {item_id} | {title[:30]}")
-                elif urls or isbns:
-                    fetched = False
-                    method = ""
-                    if isbns:
-                        fetched, method = try_fetch_book_cover(isbns, thumb_path)
-                    if not fetched and urls:
-                        fetched, method = try_fetch_thumbnail(
-                            urls,
-                            thumb_path,
-                            policy=cat["thumb_policy"],
-                        )
-                    if fetched:
+            for raw in raw_items:
+                item_id = raw["id"]
+                title = raw["title"]
+                urls = raw["urls"]
+                isbns = raw["isbns"] if cat["key"] == "books_etc" else []
+                thumb_rel = ""
+
+                if cat["fetch_thumb"]:
+                    thumb_filename = f"{item_id}.webp"
+                    thumb_path = os.path.join(AUTO_IMG_DIR, thumb_filename)
+
+                    if not FORCE_REFRESH and os.path.exists(thumb_path):
                         thumb_rel = f"{AUTO_IMG_DIR}/{thumb_filename}"
                         used_files.add(thumb_filename)
-                        summary_logs.append(f"[OK:{method}] {item_id} | {title[:30]}")
+                        summary_logs.append(f"[CACHE] {item_id} | {title[:30]}")
+                    elif urls or isbns:
+                        fetched = False
+                        method = ""
+                        if isbns:
+                            fetched, method = try_fetch_book_cover(isbns, thumb_path)
+                        if not fetched and urls:
+                            external_only = [u for u in urls if "researchmap.jp/" not in u.lower()]
+                            if external_only:
+                                fetched, method = try_fetch_thumbnail(
+                                    external_only,
+                                    thumb_path,
+                                    policy=cat["thumb_policy"],
+                                )
+                        if fetched:
+                            thumb_rel = f"{AUTO_IMG_DIR}/{thumb_filename}"
+                            used_files.add(thumb_filename)
+                            summary_logs.append(f"[OK:{method}] {item_id} | {title[:30]}")
+                        else:
+                            if FORCE_REFRESH and os.path.exists(thumb_path):
+                                try:
+                                    os.remove(thumb_path)
+                                except Exception:
+                                    pass
+                            summary_logs.append(f"[SKIP:{method}] {item_id} | {title[:30]}")
                     else:
-                        if FORCE_REFRESH and os.path.exists(thumb_path):
-                            try:
-                                os.remove(thumb_path)
-                            except Exception:
-                                pass
-                        summary_logs.append(f"[SKIP:{method}] {item_id} | {title[:30]}")
-                else:
-                    summary_logs.append(f"[SKIP:no_url_or_isbn] {item_id} | {title[:30]}")
+                        summary_logs.append(f"[SKIP:no_url_or_isbn] {item_id} | {title[:30]}")
 
-            date_str = extract_date(raw)
-            modified_raw = str(raw.get("modified", "")).strip()
-            modified_date = modified_raw[:10] if len(modified_raw) >= 10 else date_str
-            parsed_items.append(
-                {
-                    "id": item_id,
-                    "title": title,
-                    "subtitle": extract_subtitle(raw),
-                    "date": date_str,
-                    "modified": modified_date,
-                    "authors": extract_authors(raw),
-                    "url": urls[0] if urls else "",
-                    "image": thumb_rel,
-                }
-            )
-            all_updates.append(
-                {
-                    "date": modified_date or date_str,
-                    "category_key": cat["key"],
-                    "category_label": cat["label"],
-                    "title": title,
-                    "url": urls[0] if urls else "",
-                }
-            )
+                date_str = raw["date"]
+                parsed_items.append(
+                    {
+                        "id": item_id,
+                        "title": title,
+                        "subtitle": raw["subtitle"],
+                        "date": date_str,
+                        "modified": date_str,
+                        "authors": raw["authors"],
+                        "url": urls[0] if urls else "",
+                        "image": thumb_rel,
+                    }
+                )
+                all_updates.append(
+                    {
+                        "date": date_str,
+                        "category_key": cat["key"],
+                        "category_label": cat["label"],
+                        "title": title,
+                        "url": urls[0] if urls else "",
+                    }
+                )
 
-        parsed_items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
-        if parsed_items:
-            sections.append(
-                {
-                    "key": cat["key"],
-                    "label": cat["label"],
-                    "items": parsed_items,
-                }
-            )
+            parsed_items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
+            if parsed_items:
+                sections.append(
+                    {
+                        "key": cat["key"],
+                        "label": cat["label"],
+                        "items": parsed_items,
+                    }
+                )
+
+        browser.close()
 
     if not sections and os.path.exists(DATA_PATH):
         print("[WARN] No sections fetched. Keeping existing researchmap.json.")

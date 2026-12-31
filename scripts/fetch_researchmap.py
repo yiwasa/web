@@ -35,6 +35,12 @@ HEADERS = {
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
 
+API_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "application/json",
+    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+}
+
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
@@ -617,7 +623,7 @@ def fetch_profile(used_files):
             pass
 
     try:
-        resp = requests.get(API_BASE, headers=HEADERS, timeout=20)
+        resp = requests.get(API_BASE, headers=API_HEADERS, timeout=20)
         if resp.status_code != 200:
             print(f"[WARN] Failed to fetch profile API (status={resp.status_code}). Keeping existing profile.")
             if default_profile.get("avatar"):
@@ -693,7 +699,7 @@ def fetch_category_items(category_key):
     while True:
         url = f"{API_BASE}/{category_key}?limit={limit}&start={start}"
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=20)
+            resp = requests.get(url, headers=API_HEADERS, timeout=20)
             if resp.status_code != 200:
                 break
             data = resp.json()

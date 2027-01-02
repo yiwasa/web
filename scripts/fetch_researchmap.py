@@ -7,7 +7,7 @@ import re
 import time
 from urllib.parse import parse_qs, urljoin, urlparse
 
-import fitz
+import pymupdf as fitz
 import requests
 from bs4 import BeautifulSoup
 from PIL import Image, ImageStat
@@ -421,22 +421,16 @@ def parse_existing_profile():
     return default_profile
 
 
-def fetch_profile_via_pw(page, used_files):
+def extract_profile_from_soup(top_soup, used_files):
     profile = parse_existing_profile()
     if profile.get("avatar"):
         used_files.add(os.path.basename(profile["avatar"]))
 
-    html_text = pw_get_html(page, WEB_BASE)
-    if not html_text:
-        print("[WARN] Failed to load profile page. Keeping existing profile.")
-        return profile
+    if top_soup is not None:
+        name_el = top_soup.select_one("h1.rm-researcher-name")
+        if name_el:
+            profile["name"] = name_el.get_text(" ", strip=True)
 
-    soup = BeautifulSoup(html_text, "html.parser")
-    name_el = soup.select_one("h1.rm-researcher-name")
-    if name_el:
-        profile["name"] = name_el.get_text(" ", strip=True)
-
-    # 既存のプロフィール文・アバターを維持（必要に応じて手動画像優先）
     for manual_avatar in ("images/avatar.png", "images/avatar.jpg", "images/avatar.webp"):
         if os.path.exists(manual_avatar):
             profile["avatar"] = manual_avatar
@@ -445,10 +439,11 @@ def fetch_profile_via_pw(page, used_files):
     return profile
 
 
-def parse_category_page(html_text, category_key):
-    soup = BeautifulSoup(html_text, "html.parser")
+def parse_items_from_container(container, category_key):
     items = []
-    for li in soup.select("ul.rm-cv-list-group > li.list-group-item"):
+    if container is None:
+        return items
+    for li in container.select("ul.rm-cv-list-group > li.list-group-item"):
         title_a = li.select_one("a.rm-cv-list-title")
         if not title_a:
             continue
@@ -468,16 +463,13 @@ def parse_category_page(html_text, category_key):
             full_text = html.unescape(content_div.get_text(" ", strip=True))
             date_str = parse_jp_date(full_text)
             isbns = extract_isbns_from_text(full_text)
-            # タイトル行と著者行の次にある行をsubtitle候補として取得
             child_divs = content_div.find_all("div", recursive=False)
             if len(child_divs) >= 3:
                 raw_sub = html.unescape(child_divs[2].get_text(" ", strip=True))
-                # 末尾のラベル（査読有り・筆頭著者など）を除去
                 for badge in child_divs[2].select("span.rm-cv-list-label"):
                     raw_sub = raw_sub.replace(badge.get_text(strip=True), "")
                 subtitle = re.sub(r"\s+", " ", raw_sub).strip()
 
-        # 外部リンク（DOIや出版社URLなど）が一覧にある場合は優先収集
         ext_urls = []
         for a_tag in li.select("a[href]"):
             ahref = a_tag.get("href", "").strip()
@@ -500,10 +492,25 @@ def parse_category_page(html_text, category_key):
                 "detail_url": detail_url,
             }
         )
-    return items, soup
+    return items
+
+
+def parse_top_page_category(top_soup, category_key):
+    """トップページ（マイポータル）内の該当カテゴリ枠（主要な業績）だけを抽出する"""
+    if top_soup is None:
+        return []
+    body = top_soup.select_one(f"div.{category_key}-body")
+    if body is None:
+        heading = top_soup.find(id=category_key)
+        if heading is not None:
+            panel = heading.find_parent("div", class_="panel")
+            if panel is not None:
+                body = panel.select_one("div.panel-body")
+    return parse_items_from_container(body, category_key)
 
 
 def fetch_category_items_via_pw(page, category_key):
+    """トップページに枠がないカテゴリ向けのフォールバック取得"""
     all_items = []
     seen_ids = set()
     start = 1
@@ -514,7 +521,8 @@ def fetch_category_items_via_pw(page, category_key):
         html_text = pw_get_html(page, url)
         if not html_text:
             break
-        items, soup = parse_category_page(html_text, category_key)
+        soup = BeautifulSoup(html_text, "html.parser")
+        items = parse_items_from_container(soup, category_key)
         if not items:
             break
         new_count = 0
@@ -526,7 +534,6 @@ def fetch_category_items_via_pw(page, category_key):
         if new_count == 0:
             break
 
-        # 次のページが存在するか確認
         next_start = start + limit
         has_next = any(
             f"start={next_start}" in (a.get("href") or "")
@@ -558,7 +565,7 @@ def main():
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     os.makedirs(AUTO_IMG_DIR, exist_ok=True)
 
-    print(f"[INFO] Start fetching researchmap web pages via Playwright (FORCE_REFRESH={FORCE_REFRESH})")
+    print(f"[INFO] Start fetching researchmap top page via Playwright (FORCE_REFRESH={FORCE_REFRESH})")
     used_files = set()
     sections = []
     all_updates = []
@@ -572,13 +579,20 @@ def main():
         context = browser.new_context(locale="ja-JP")
         page = context.new_page()
 
-        profile = fetch_profile_via_pw(page, used_files)
+        top_html = pw_get_html(page, WEB_BASE)
+        top_soup = BeautifulSoup(top_html, "html.parser") if top_html else None
+        profile = extract_profile_from_soup(top_soup, used_files)
 
         for cat in CATEGORIES:
-            print(f"[INFO] Fetching category: {cat['key']} ({cat['label']})")
-            raw_items = fetch_category_items_via_pw(page, cat["key"])
-            parsed_items = []
+            raw_items = parse_top_page_category(top_soup, cat["key"])
+            if raw_items:
+                print(f"[INFO] {cat['key']} ({cat['label']}): {len(raw_items)} item(s) from top page")
+            else:
+                print(f"[INFO] {cat['key']} ({cat['label']}): not found on top page, fetching category page...")
+                raw_items = fetch_category_items_via_pw(page, cat["key"])
+                print(f"[INFO] {cat['key']} ({cat['label']}): {len(raw_items)} item(s) from category page")
 
+            parsed_items = []
             for raw in raw_items:
                 item_id = raw["id"]
                 title = raw["title"]
